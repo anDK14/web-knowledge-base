@@ -9,9 +9,6 @@ before_script:
   - "which ssh-agent || ( apk add --update openssh )"
   - "which sshpass || ( apk add --update sshpass)"
   - eval $(ssh-agent -s)
-  - apk add --no-cache openssh-client
-  - cat "$VAR_PASS_SMM" | base64 -d > key.pem
-  - chmod 600 key.pem
 
 development:
   stage: development
