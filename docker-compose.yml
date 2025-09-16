@@ -1,0 +1,31 @@
+version: '3.7'
+services:
+  dev-web-knowledge-base:
+    build:
+      network: host
+      context: .
+      dockerfile: Dockerfile
+    image: gitlab.vascomm.co.id:4567/e-sdm-vascomm/web-knowledge-base:latest_dev
+    volumes:
+      - ./:/var/www/html
+      - ./nginx-conf/default.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx-conf/nginx.conf:/etc/nginx/nginx.conf
+      - ./php-config/www.conf:/usr/local/etc/php-fpm.d/www.conf
+      - ./php-config/php-fpm.conf:/usr/local/etc/php-fpm.conf
+      - ./php-config/php.ini:/usr/local/etc/php/php.ini-production
+      - /var/www/html/vendor
+      - /home/apps/config_env/web-knowledge-base/.env:/var/www/html/.env
+    container_name: dev-web-knowledge-base
+    ports:
+      - 11440:80
+    tty: true
+    restart: always
+
+    networks:
+      - vascomm-app
+  
+networks:
+  vascomm-app:
+    name: vascomm-app
+    driver: bridge
+

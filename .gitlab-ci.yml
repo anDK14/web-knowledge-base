@@ -1,0 +1,26 @@
+variables:
+  GIT_CLEAN_FLAGS: -n
+
+stages:
+  - development
+
+before_script:
+  - apk update
+  - "which ssh-agent || ( apk add --update openssh )"
+  - "which sshpass || ( apk add --update sshpass)"
+  - eval $(ssh-agent -s)
+  - apk add --no-cache openssh-client
+  - cat "$VAR_PASS_SMM" | base64 -d > key.pem
+  - chmod 600 key.pem
+
+development:
+  stage: development
+  script:
+    - sshpass -p "${VAR_PASS}" ssh -o "StrictHostKeyChecking=no" ${VAR_USERNAME}@${VAR_IP_DEV} 'cd /home/apps/builds/wkb/ && [ -d web-knowledge-base ] || git clone https://apps:Testing2025@gitlab.vascomm.co.id/e-sdm-vascomm/web-knowledge-base.git'
+    - sshpass -p "${VAR_PASS}" ssh -o "StrictHostKeyChecking=no" ${VAR_USERNAME}@${VAR_IP_DEV} 'cd /home/apps/builds/wkb/web-knowledge-base && git checkout development && git remote set-url origin https://apps:Testing2025@gitlab.vascomm.co.id/e-sdm-vascomm/web-knowledge-base.git'
+    - sshpass -p "${VAR_PASS}" ssh -o "StrictHostKeyChecking=no" ${VAR_USERNAME}@${VAR_IP_DEV} 'cd /home/apps/builds/wkb/web-knowledge-base && git fetch --all && git reset --hard origin/development'
+    - sshpass -p "${VAR_PASS}" ssh -o "StrictHostKeyChecking=no" ${VAR_USERNAME}@${VAR_IP_DEV} 'cd /home/apps/builds/wkb/web-knowledge-base && docker compose -f docker-compose.yml up -d --force-recreate --build dev-web-knowledge-base'
+  tags:
+    - development
+  only:
+    - development
