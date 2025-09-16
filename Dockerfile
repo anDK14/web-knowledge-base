@@ -11,7 +11,7 @@ RUN composer install --no-scripts --no-interaction --prefer-dist --optimize-auto
 # -------------------------------
 # Use PHP 8.2 instead of 7.4
 # -------------------------------
-FROM php:8.2-fpm
+FROM php:8.2-fpm-bullseye
 
 # Install system dependencies & PHP extensions
 RUN apt-get update -y && \
