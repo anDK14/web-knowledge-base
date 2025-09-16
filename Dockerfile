@@ -47,7 +47,10 @@ COPY --from=build --chown=root:root /var/www/html/project /var/www/html
 RUN chmod +x /var/www/html/nginx-conf/script.sh
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-RUN composer dump-autoload --no-scripts --ignore-platform-reqs
+RUN composer config platform.php 7.4 \
+ && composer require laravel/prompts:^0.1 --no-update \
+ && composer update \
+ && composer dump-autoload --no-scripts
 
 # Expose port 9000 and start php-fpm server
 ENTRYPOINT ["sh", "/var/www/html/nginx-conf/script.sh"]
