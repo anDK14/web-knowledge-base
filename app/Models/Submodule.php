@@ -1,0 +1,21 @@
+<?php
+// app/Models/Submodule.php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Submodule extends Model
+{
+    use HasFactory;
+
+    protected $table = 'submodules';
+    protected $fillable = ['module_id', 'name', 'description'];
+
+    // Relasi ke Module
+    public function module()
+    {
+        return $this->belongsTo(Module::class);
+    }
+}
