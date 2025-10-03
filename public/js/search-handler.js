@@ -1,0 +1,169 @@
+// public/js/search-handler.js
+class SearchHandler {
+    constructor() {
+        this.searchInput = document.getElementById('searchInput');
+        this.closeSearch = document.getElementById('closeSearch');
+        this.searchResults = document.getElementById('searchResults');
+        this.debounceTimer = null;
+        
+        this.init();
+    }
+
+    init() {
+        this.searchInput.addEventListener('input', (e) => this.handleSearch(e));
+        this.closeSearch.addEventListener('click', () => this.clearSearch());
+        this.searchInput.addEventListener('keydown', (e) => this.handleKeydown(e));
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!this.searchInput.contains(e.target) && !this.searchResults.contains(e.target)) {
+                this.hideResults();
+            }
+        });
+    }
+
+    handleSearch(e) {
+        const query = e.target.value.trim();
+        
+        this.toggleCloseButton(query.length > 0);
+
+        clearTimeout(this.debounceTimer);
+        
+        if (query.length >= 2) {
+            this.debounceTimer = setTimeout(() => {
+                this.performSearch(query);
+            }, 300);
+        } else {
+            this.hideResults();
+        }
+    }
+
+    async performSearch(query) {
+        try {
+            this.showLoading();
+
+            const response = await fetch(`/knowledge-base/search?q=${encodeURIComponent(query)}`);
+            
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            
+            const data = await response.json();
+
+            this.displayResults(data, query);
+        } catch (error) {
+            console.error('Search error:', error);
+            this.showError('Terjadi kesalahan saat mencari');
+        }
+    }
+
+    displayResults(results, query) {
+        if (!results || results.length === 0) {
+            this.showNoResults(query);
+            return;
+        }
+
+        const resultsHTML = `
+            <div class="border-b border-gray-200 bg-gray-50 px-3 py-2">
+                <p class="text-xs font-medium text-gray-600">
+                    Ditemukan <span class="text-blue-600">${results.length}</span> hasil untuk "<span class="text-blue-600">${query}</span>"
+                </p>
+            </div>
+            <div class="max-h-64 overflow-y-auto">
+                ${results.map(result => this.createResultItem(result)).join('')}
+            </div>
+        `;
+
+        this.searchResults.innerHTML = resultsHTML;
+        this.showResults();
+    }
+
+    createResultItem(result) {
+        const moduleName = result.module_name.replace('Modul ', '');
+
+        return `
+            <a href="/website/${result.module_slug}/${result.submodule_slug}" 
+               class="flex items-start gap-3 p-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 transition-colors group">
+                <div class="flex-1 min-w-0">
+                    <div class="font-medium text-gray-900 text-sm group-hover:text-blue-600 transition-colors">
+                        ${result.name}
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1">
+                        ${moduleName}
+                    </div>
+                </div>
+                <svg class="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0 group-hover:text-blue-600 transition-colors" 
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        `;
+    }
+
+    showLoading() {
+        this.searchResults.innerHTML = `
+            <div class="p-4 text-center">
+                <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600 mx-auto mb-2"></div>
+                <p class="text-xs text-gray-600">Mencari...</p>
+            </div>
+        `;
+        this.showResults();
+    }
+
+    showNoResults(query) {
+        this.searchResults.innerHTML = `
+            <div class="p-4 text-center">
+                <div class="text-gray-400 text-lg mb-1"></div>
+                <p class="text-sm text-gray-600">Tidak ada hasil untuk "<span class="text-blue-600">${query}</span>"</p>
+                <p class="text-xs text-gray-500 mt-1">Coba kata kunci lain</p>
+            </div>
+        `;
+        this.showResults();
+    }
+
+    showError(message) {
+        this.searchResults.innerHTML = `
+            <div class="p-4 text-center">
+                <div class="text-red-500 text-lg mb-1">⚠️</div>
+                <p class="text-sm text-gray-600">${message}</p>
+            </div>
+        `;
+        this.showResults();
+    }
+
+    showResults() {
+        this.searchResults.classList.remove('hidden');
+    }
+
+    hideResults() {
+        this.searchResults.classList.add('hidden');
+    }
+
+    toggleCloseButton(show) {
+        if (show) {
+            this.closeSearch.classList.remove('opacity-0', 'pointer-events-none');
+            this.closeSearch.classList.add('opacity-100', 'pointer-events-auto');
+        } else {
+            this.closeSearch.classList.remove('opacity-100', 'pointer-events-auto');
+            this.closeSearch.classList.add('opacity-0', 'pointer-events-none');
+        }
+    }
+
+    clearSearch() {
+        this.searchInput.value = '';
+        this.searchInput.focus();
+        this.toggleCloseButton(false);
+        this.hideResults();
+    }
+
+    handleKeydown(e) {
+        if (e.key === 'Escape') {
+            this.clearSearch();
+        }
+    }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    new SearchHandler();
+});

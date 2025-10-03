@@ -11,11 +11,14 @@ class Submodule extends Model
     use HasFactory;
 
     protected $table = 'submodules';
-    protected $fillable = ['module_id', 'name', 'description'];
+    protected $fillable = ['module_id', 'name', 'description', 'view_count'];
+    
+    // Nonaktifkan timestamps
+    public $timestamps = false;
 
-    // Relasi ke Module
+    // Definisikan relationship ke Module
     public function module()
     {
-        return $this->belongsTo(Module::class);
+        return $this->belongsTo(Module::class, 'module_id');
     }
 }

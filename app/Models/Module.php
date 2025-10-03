@@ -11,5 +11,14 @@ class Module extends Model
     use HasFactory;
 
     protected $table = 'modules';
-    protected $fillable = ['name', 'description', 'icon'];
+    protected $fillable = ['name', 'description', 'icon', 'view_count'];
+    
+    // Nonaktifkan timestamps
+    public $timestamps = false;
+
+    // Definisikan relationship ke Submodule
+    public function submodules()
+    {
+        return $this->hasMany(Submodule::class, 'module_id');
+    }
 }

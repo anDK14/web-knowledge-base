@@ -1,93 +1,141 @@
 <?php
-// app/Http/Controllers/KnowledgeBaseController.php
+// app/Http\Controllers\KnowledgeBaseController.php
 
 namespace App\Http\Controllers;
 
-use App\Models\Module;
-use App\Models\Submodule;
+use App\Services\SearchService;
+use App\Services\SlugService;
+use App\Repositories\ModuleRepository;
+use App\Repositories\SubmoduleRepository;
 use Illuminate\Http\Request;
 
 class KnowledgeBaseController extends Controller
 {
+    protected $searchService;
+    protected $slugService;
+    protected $moduleRepo;
+    protected $submoduleRepo;
+
+    public function __construct(
+        SearchService $searchService,
+        SlugService $slugService,
+        ModuleRepository $moduleRepo,
+        SubmoduleRepository $submoduleRepo
+    ) {
+        $this->searchService = $searchService;
+        $this->slugService = $slugService;
+        $this->moduleRepo = $moduleRepo;
+        $this->submoduleRepo = $submoduleRepo;
+    }
+
+    public function index()
+    {
+        $popularSubmodules = $this->submoduleRepo->getPopularSubmodules(3);
+        
+        // Process data dengan slug service dan mapping yang konsisten
+        $processedSubmodules = $popularSubmodules->map(function($submodule) {
+            return [
+                'submodule' => $submodule,
+                'module' => $submodule->module,
+                'module_slug' => $this->slugService->getModuleSlug($submodule->module->name),
+                'submodule_slug' => $this->slugService->getSubmoduleSlug($submodule->name),
+                'color' => $this->getModuleColor($submodule->module->name),
+                'icon' => $this->getModuleIcon($submodule->module->name)
+            ];
+        });
+
+        // Fallback jika tidak ada data populer
+        if ($processedSubmodules->isEmpty()) {
+            $fallbackSubmodules = $this->submoduleRepo->getRandomSubmodules(3);
+            $processedSubmodules = $fallbackSubmodules->map(function($submodule) {
+                return [
+                    'submodule' => $submodule,
+                    'module' => $submodule->module,
+                    'module_slug' => $this->slugService->getModuleSlug($submodule->module->name),
+                    'submodule_slug' => $this->slugService->getSubmoduleSlug($submodule->name),
+                    'color' => $this->getModuleColor($submodule->module->name),
+                    'icon' => $this->getModuleIcon($submodule->module->name)
+                ];
+            });
+        }
+
+        return view('knowledge-base.index', compact('processedSubmodules'));
+    }
+
     public function websiteIndex()
     {
-        $modules = Module::all();
-        return view('knowledge-base.website.index', compact('modules'));
+        $modules = $this->moduleRepo->getAllModulesWithSubmodulesCount();
+        
+        // Process modules dengan data yang lengkap dan konsisten
+        $processedModules = $modules->map(function($module) {
+            return [
+                'module' => $module,
+                'slug' => $this->slugService->getModuleSlug($module->name),
+                'icon' => $this->getModuleIcon($module->name),
+                'color' => $this->getModuleColor($module->name),
+                'display_name' => str_replace('Modul ', '', $module->name),
+                'submodules_count' => $module->submodules_count
+            ];
+        });
+
+        return view('knowledge-base.website.index', compact('processedModules'));
+    }
+
+    public function search(Request $request)
+    {
+        $query = $request->get('q');
+        
+        if (strlen($query) < 2) {
+            return response()->json([]);
+        }
+
+        $results = $this->searchService->searchSubmodules($query);
+        return response()->json($results);
     }
 
     public function moduleDetail($moduleSlug)
     {
-        // Mapping slug ke nama modul
-        $moduleMap = [
-            'master-data' => 'Modul Master Data',
-            'kehadiran' => 'Modul Kehadiran',
-            'pemberitahuan' => 'Modul Pemberitahuan',
-            'payroll' => 'Modul Payroll',
-            'inventory' => 'Modul Inventory',
-            'surat' => 'Modul Surat',
-            'manpower' => 'Modul Manpower',
-            'pelanggaran' => 'Modul Pelanggaran',
-            'task' => 'Modul Task',
-            'logbook' => 'Modul Logbook',
-            'penilaian-360' => 'Modul Penilaian 360',
-            'pengaturan' => 'Modul Pengaturan'
-        ];
-
-        $moduleName = $moduleMap[$moduleSlug] ?? 'Modul ' . ucfirst(str_replace('-', ' ', $moduleSlug));
-        $module = Module::where('name', $moduleName)->first();
-
+        $module = $this->moduleRepo->getModuleBySlug($moduleSlug);
+        
         if (!$module) {
             abort(404, 'Module not found');
         }
 
-        $submodules = Submodule::where('module_id', $module->id)->get();
+        $submodules = $this->submoduleRepo->getSubmodulesByModule($module->id);
+        
+        // Process submodules untuk view yang konsisten
+        $processedSubmodules = $submodules->map(function($submodule) use ($moduleSlug) {
+            return [
+                'submodule' => $submodule,
+                'slug' => $this->slugService->getSubmoduleSlug($submodule->name),
+                'color' => $this->getModuleColor($submodule->module->name),
+                'icon' => $this->getModuleIcon($submodule->module->name)
+            ];
+        });
 
-        return view('knowledge-base.website.module-detail', compact('module', 'submodules'));
+        return view('knowledge-base.website.module-detail', [
+            'module' => $module,
+            'processedSubmodules' => $processedSubmodules,
+            'moduleSlug' => $moduleSlug
+        ]);
     }
 
     public function submoduleDetail($moduleSlug, $submoduleSlug)
     {
-        // Cari modul
-        $moduleMap = [
-            'master-data' => 'Modul Master Data',
-            'kehadiran' => 'Modul Kehadiran',
-            // ... tambahkan mapping lainnya
-        ];
-
-        $moduleName = $moduleMap[$moduleSlug] ?? 'Modul ' . ucfirst(str_replace('-', ' ', $moduleSlug));
-        $module = Module::where('name', $moduleName)->first();
-
+        $module = $this->moduleRepo->getModuleBySlug($moduleSlug);
+        
         if (!$module) {
             abort(404, 'Module not found');
         }
 
-        // Cari submodul
-        $submoduleMap = [
-            'master-data' => [
-                'manajemen-lokasi' => 'Manajemen Lokasi',
-                'manajemen-cabang' => 'Manajemen Cabang',
-                'manajemen-divisi' => 'Manajemen Divisi',
-                'manajemen-karyawan' => 'Manajemen Karyawan',
-                'manajemen-jabatan' => 'Manajemen Jabatan'
-            ],
-            'kehadiran' => [
-                'hari-kerja-bulanan' => 'Hari Kerja Bulanan',
-                'manajemen-jadwal' => 'Manajemen Jadwal',
-                'assignment-jadwal' => 'Assignment Jadwal',
-                'koreksi-kehadiran' => 'Manajemen Koreksi Kehadiran',
-                'cuti-alasan-penting' => 'Manajemen Cuti Alasan Penting',
-                'leave' => 'Manajemen Leave',
-                'lembur' => 'Manajemen Lembur',
-                'laporan-kehadiran' => 'Laporan Kehadiran',
-                'perjalanan-dinas' => 'Perjalanan Dinas'
-            ]
-            // ... tambahkan mapping untuk modul lainnya
-        ];
+        $submodule = $this->submoduleRepo->getSubmoduleBySlug($module->id, $submoduleSlug);
+        
+        if (!$submodule) {
+            abort(404, 'Submodule not found');
+        }
 
-        $submoduleName = $submoduleMap[$moduleSlug][$submoduleSlug] ?? ucfirst(str_replace('-', ' ', $submoduleSlug));
-        $submodule = Submodule::where('module_id', $module->id)
-                            ->where('name', $submoduleName)
-                            ->first();
+        // Increment view count
+        $this->submoduleRepo->incrementViewCount($submodule->id);
 
         $viewPath = "knowledge-base.website.{$moduleSlug}.{$submoduleSlug}";
 
@@ -96,5 +144,51 @@ class KnowledgeBaseController extends Controller
         }
 
         return view($viewPath, compact('module', 'submodule'));
+    }
+
+    /**
+     * Get module color for UI consistency
+     */
+    private function getModuleColor($moduleName)
+    {
+        $colorMap = [
+            'Modul Master Data' => 'blue',
+            'Modul Kehadiran' => 'green',
+            'Modul Pemberitahuan' => 'purple',
+            'Modul Payroll' => 'yellow',
+            'Modul Inventory' => 'indigo',
+            'Modul Surat' => 'red',
+            'Modul Manpower' => 'orange',
+            'Modul Pelanggaran' => 'pink',
+            'Modul Task' => 'teal',
+            'Modul Logbook' => 'cyan',
+            'Modul Penilaian 360' => 'lime',
+            'Modul Pengaturan' => 'gray'
+        ];
+
+        return $colorMap[$moduleName] ?? 'blue';
+    }
+
+    /**
+     * Get module icon for UI consistency
+     */
+    private function getModuleIcon($moduleName)
+    {
+        $iconMap = [
+            'Modul Master Data' => '📊',
+            'Modul Kehadiran' => '⏰',
+            'Modul Pemberitahuan' => '🔔',
+            'Modul Payroll' => '💰',
+            'Modul Inventory' => '📦',
+            'Modul Surat' => '📄',
+            'Modul Manpower' => '👥',
+            'Modul Pelanggaran' => '⚠️',
+            'Modul Task' => '✅',
+            'Modul Logbook' => '📝',
+            'Modul Penilaian 360' => '🔄',
+            'Modul Pengaturan' => '⚙️'
+        ];
+
+        return $iconMap[$moduleName] ?? '📊';
     }
 }
