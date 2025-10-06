@@ -1,5 +1,4 @@
 <?php
-// app/Repositories/ModuleRepository.php
 
 namespace App\Repositories;
 
@@ -43,3 +42,4 @@ class ModuleRepository
         return Module::where('id', $moduleId)->increment('view_count');
     }
 }
+// app/Repositories/ModuleRepository.php

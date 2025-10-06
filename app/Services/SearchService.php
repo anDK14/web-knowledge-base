@@ -1,5 +1,4 @@
 <?php
-// app/Services/SearchService.php
 
 namespace App\Services;
 
@@ -38,3 +37,4 @@ class SearchService
         ];
     }
 }
+// app/Services/SearchService.php

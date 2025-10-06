@@ -1,5 +1,4 @@
 <?php
-// app/Models/Submodule.php
 
 namespace App\Models;
 
@@ -22,3 +21,4 @@ class Submodule extends Model
         return $this->belongsTo(Module::class, 'module_id');
     }
 }
+// app/Http\Models\Submodule.php

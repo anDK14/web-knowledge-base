@@ -22,7 +22,11 @@
     {{-- Main Scripts --}}
     @vite('resources/js/app.js')
     
+    {{-- Search Handler Script --}}
+    <script src="{{ asset('js/search-handler.js') }}"></script>
+    
     {{-- Additional Scripts --}}
     @stack('scripts')
 </body>
 </html>
+<!-- resources\views\layouts\app.blade.php -->

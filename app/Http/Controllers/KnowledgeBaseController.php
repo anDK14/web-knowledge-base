@@ -1,10 +1,10 @@
 <?php
-// app/Http\Controllers\KnowledgeBaseController.php
 
 namespace App\Http\Controllers;
 
 use App\Services\SearchService;
 use App\Services\SlugService;
+use App\Services\ModuleStyleService;
 use App\Repositories\ModuleRepository;
 use App\Repositories\SubmoduleRepository;
 use Illuminate\Http\Request;
@@ -13,17 +13,20 @@ class KnowledgeBaseController extends Controller
 {
     protected $searchService;
     protected $slugService;
+    protected $moduleStyleService;
     protected $moduleRepo;
     protected $submoduleRepo;
 
     public function __construct(
         SearchService $searchService,
         SlugService $slugService,
+        ModuleStyleService $moduleStyleService,
         ModuleRepository $moduleRepo,
         SubmoduleRepository $submoduleRepo
     ) {
         $this->searchService = $searchService;
         $this->slugService = $slugService;
+        $this->moduleStyleService = $moduleStyleService;
         $this->moduleRepo = $moduleRepo;
         $this->submoduleRepo = $submoduleRepo;
     }
@@ -39,8 +42,8 @@ class KnowledgeBaseController extends Controller
                 'module' => $submodule->module,
                 'module_slug' => $this->slugService->getModuleSlug($submodule->module->name),
                 'submodule_slug' => $this->slugService->getSubmoduleSlug($submodule->name),
-                'color' => $this->getModuleColor($submodule->module->name),
-                'icon' => $this->getModuleIcon($submodule->module->name)
+                'color' => $this->moduleStyleService->getModuleColor($submodule->module->name),
+                'icon' => $this->moduleStyleService->getModuleIcon($submodule->module->name)
             ];
         });
 
@@ -53,8 +56,8 @@ class KnowledgeBaseController extends Controller
                     'module' => $submodule->module,
                     'module_slug' => $this->slugService->getModuleSlug($submodule->module->name),
                     'submodule_slug' => $this->slugService->getSubmoduleSlug($submodule->name),
-                    'color' => $this->getModuleColor($submodule->module->name),
-                    'icon' => $this->getModuleIcon($submodule->module->name)
+                    'color' => $this->moduleStyleService->getModuleColor($submodule->module->name),
+                    'icon' => $this->moduleStyleService->getModuleIcon($submodule->module->name)
                 ];
             });
         }
@@ -71,8 +74,8 @@ class KnowledgeBaseController extends Controller
             return [
                 'module' => $module,
                 'slug' => $this->slugService->getModuleSlug($module->name),
-                'icon' => $this->getModuleIcon($module->name),
-                'color' => $this->getModuleColor($module->name),
+                'icon' => $this->moduleStyleService->getModuleIcon($module->name),
+                'color' => $this->moduleStyleService->getModuleColor($module->name),
                 'display_name' => str_replace('Modul ', '', $module->name),
                 'submodules_count' => $module->submodules_count
             ];
@@ -108,8 +111,8 @@ class KnowledgeBaseController extends Controller
             return [
                 'submodule' => $submodule,
                 'slug' => $this->slugService->getSubmoduleSlug($submodule->name),
-                'color' => $this->getModuleColor($submodule->module->name),
-                'icon' => $this->getModuleIcon($submodule->module->name)
+                'color' => $this->moduleStyleService->getModuleColor($submodule->module->name),
+                'icon' => $this->moduleStyleService->getModuleIcon($submodule->module->name)
             ];
         });
 
@@ -146,49 +149,7 @@ class KnowledgeBaseController extends Controller
         return view($viewPath, compact('module', 'submodule'));
     }
 
-    /**
-     * Get module color for UI consistency
-     */
-    private function getModuleColor($moduleName)
-    {
-        $colorMap = [
-            'Modul Master Data' => 'blue',
-            'Modul Kehadiran' => 'green',
-            'Modul Pemberitahuan' => 'purple',
-            'Modul Payroll' => 'yellow',
-            'Modul Inventory' => 'indigo',
-            'Modul Surat' => 'red',
-            'Modul Manpower' => 'orange',
-            'Modul Pelanggaran' => 'pink',
-            'Modul Task' => 'teal',
-            'Modul Logbook' => 'cyan',
-            'Modul Penilaian 360' => 'lime',
-            'Modul Pengaturan' => 'gray'
-        ];
-
-        return $colorMap[$moduleName] ?? 'blue';
-    }
-
-    /**
-     * Get module icon for UI consistency
-     */
-    private function getModuleIcon($moduleName)
-    {
-        $iconMap = [
-            'Modul Master Data' => '📊',
-            'Modul Kehadiran' => '⏰',
-            'Modul Pemberitahuan' => '🔔',
-            'Modul Payroll' => '💰',
-            'Modul Inventory' => '📦',
-            'Modul Surat' => '📄',
-            'Modul Manpower' => '👥',
-            'Modul Pelanggaran' => '⚠️',
-            'Modul Task' => '✅',
-            'Modul Logbook' => '📝',
-            'Modul Penilaian 360' => '🔄',
-            'Modul Pengaturan' => '⚙️'
-        ];
-
-        return $iconMap[$moduleName] ?? '📊';
-    }
+    // Hapus fungsi getModuleColor dan getModuleIcon yang lama
+    // karena sudah dipindahkan ke ModuleStyleService
 }
+// app/Http\Controllers\KnowledgeBaseController.php

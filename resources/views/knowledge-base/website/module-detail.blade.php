@@ -24,7 +24,7 @@
                         </span>
                     </div>
                     <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">
-                        👁️ {{ $item['submodule']->view_count }}
+                        {{ $item['submodule']->view_count }}
                     </span>
                 </div>
                 
@@ -57,3 +57,4 @@
         <a href="{{ url('/website') }}" class="text-[#045257] hover:underline">← Kembali ke Daftar Modul</a>
     </div>
 @endsection
+<!-- resources\views\knowledge-base\website\module-detail.blade.php -->

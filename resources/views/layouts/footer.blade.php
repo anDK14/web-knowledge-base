@@ -8,3 +8,4 @@
         <p class="mt-2">© 2025 KelolaHR | Versi Sistem 1.0.0</p>
     </div>
 </footer>
+<!-- resources\views\layouts\footer.blade.php -->

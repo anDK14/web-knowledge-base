@@ -15,7 +15,7 @@
                 <input 
                     type="text" 
                     placeholder="Cari sub-modul..."
-                    class="w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#045257] focus:border-[#045257] transition-all"
+                    class="w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#045257] focus:border-[#045257] focus:outline-none focus:shadow transition-all"
                     id="searchInput"
                 >
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -156,3 +156,4 @@
     <script src="{{ asset('js/faq-accordion.js') }}"></script>
     <script src="{{ asset('js/search-handler.js') }}"></script>
 @endpush
+<!-- resources\views\knowledge-base\index.blade.php -->

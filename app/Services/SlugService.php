@@ -1,5 +1,4 @@
 <?php
-// app/Services/SlugService.php
 
 namespace App\Services;
 
@@ -158,3 +157,4 @@ class SlugService
         return strtolower(str_replace(' ', '-', $cleanedName));
     }
 }
+// app/Services/SlugService.php

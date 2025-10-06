@@ -1,5 +1,4 @@
 <?php
-// app/Models/Module.php
 
 namespace App\Models;
 
@@ -22,3 +21,4 @@ class Module extends Model
         return $this->hasMany(Submodule::class, 'module_id');
     }
 }
+// app/Http\Models\Module.php

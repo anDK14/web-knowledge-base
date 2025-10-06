@@ -41,3 +41,4 @@
         <a href="{{ url('/') }}" class="text-[#045257] hover:underline">← Kembali ke Beranda</a>
     </div>
 @endsection
+<!-- resources\views\knowledge-base\website\index.blade.php -->

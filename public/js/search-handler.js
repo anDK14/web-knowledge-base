@@ -1,17 +1,24 @@
 // public/js/search-handler.js
 class SearchHandler {
-    constructor() {
-        this.searchInput = document.getElementById('searchInput');
-        this.closeSearch = document.getElementById('closeSearch');
-        this.searchResults = document.getElementById('searchResults');
+    constructor(config) {
+        this.searchInput = document.getElementById(config.inputId);
+        this.closeSearch = document.getElementById(config.closeId);
+        this.searchResults = document.getElementById(config.resultsId);
         this.debounceTimer = null;
+        this.config = config;
         
         this.init();
     }
 
     init() {
+        if (!this.searchInput || !this.searchResults) return;
+
         this.searchInput.addEventListener('input', (e) => this.handleSearch(e));
-        this.closeSearch.addEventListener('click', () => this.clearSearch());
+        
+        if (this.closeSearch) {
+            this.closeSearch.addEventListener('click', () => this.clearSearch());
+        }
+        
         this.searchInput.addEventListener('keydown', (e) => this.handleKeydown(e));
         
         // Close dropdown when clicking outside
@@ -140,6 +147,8 @@ class SearchHandler {
     }
 
     toggleCloseButton(show) {
+        if (!this.closeSearch) return;
+        
         if (show) {
             this.closeSearch.classList.remove('opacity-0', 'pointer-events-none');
             this.closeSearch.classList.add('opacity-100', 'pointer-events-auto');
@@ -165,5 +174,21 @@ class SearchHandler {
 
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
-    new SearchHandler();
+    // Initialize knowledge base search
+    if (document.getElementById('searchInput')) {
+        new SearchHandler({
+            inputId: 'searchInput',
+            resultsId: 'searchResults',
+            closeId: 'closeSearch'
+        });
+    }
+    
+    // Initialize navbar search
+    if (document.getElementById('navbarSearchInput')) {
+        new SearchHandler({
+            inputId: 'navbarSearchInput',
+            resultsId: 'navbarSearchResults',
+            closeId: 'navbarCloseSearch'
+        });
+    }
 });
