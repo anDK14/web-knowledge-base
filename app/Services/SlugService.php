@@ -92,6 +92,49 @@ class SlugService
         'Setting Fitur Rekan Kerja' => 'setting-fitur-rekan-kerja'
     ];
 
+    private $mobileModuleSlugMap = [
+        'Absensi' => 'absensi',
+        'Koreksi Kehadiran' => 'koreksi-kehadiran',
+        'Lembur' => 'lembur',
+        'Pengajuan Perizinan' => 'pengajuan-perizinan',
+        'Fitur Lainnya' => 'fitur-lainnya',
+        'Menu Pengaturan' => 'menu-pengaturan'
+    ];
+
+    private $mobileFeatureSlugMap = [
+        // Absensi
+        'Check In' => 'check-in',
+        'Check Out' => 'check-out',
+        
+        // Koreksi Kehadiran
+        'Koreksi Kehadiran' => 'koreksi-kehadiran',
+        
+        // Lembur
+        'Pengajuan Form Lembur' => 'pengajuan-form-lembur',
+        'Check In dan Check Out Lembur Sebelum Jadwal Kerja' => 'lembur-sebelum-jadwal',
+        'Check In dan Check Out Lembur Setelah Jadwal Kerja' => 'lembur-setelah-jadwal',
+        
+        // Pengajuan Perizinan
+        'Pengajuan Perizinan' => 'pengajuan-perizinan',
+        
+        // Fitur Lainnya
+        'Fitur Rekan Kerja' => 'rekan-kerja',
+        'Fitur Perjanjian Kerja' => 'perjanjian-kerja',
+        'Fitur Slip Gaji' => 'slip-gaji',
+        'Fitur Reimbursement' => 'reimbursement',
+        'Fitur Aset Dibawa' => 'aset-dibawa',
+        'Fitur Permintaan Surat' => 'permintaan-surat',
+        'Fitur Kompensasi & Benefit' => 'kompensasi-benefit',
+        'Fitur Pelatihan' => 'pelatihan',
+        'Fitur Pelanggaran' => 'pelanggaran',
+        
+        // Menu Pengaturan
+        'Login Biometrik' => 'login-biometrik',
+        'Alarm / Pengingat Jadwal Kerja' => 'alarm-pengingat',
+        'Ganti Kata Sandi' => 'ganti-kata-sandi',
+        'Pilih Bahasa Aplikasi' => 'pilih-bahasa'
+    ];
+
     public function getModuleSlug($moduleName)
     {
         return $this->moduleSlugMap[$moduleName] ?? $this->generateSlug($moduleName);
@@ -102,10 +145,26 @@ class SlugService
         return $this->submoduleSlugMap[$submoduleName] ?? $this->generateSlug($submoduleName);
     }
 
+    public function getMobileModuleSlug($moduleName)
+    {
+        return $this->mobileModuleSlugMap[$moduleName] ?? $this->generateSlug($moduleName);
+    }
+
+    public function getMobileFeatureSlug($featureName)
+    {
+        return $this->mobileFeatureSlugMap[$featureName] ?? $this->generateSlug($featureName);
+    }
+
     public function getModuleName($moduleSlug)
     {
         $reverseMap = array_flip($this->moduleSlugMap);
         return $reverseMap[$moduleSlug] ?? 'Modul ' . ucfirst(str_replace('-', ' ', $moduleSlug));
+    }
+
+    public function getMobileModuleName($moduleSlug)
+    {
+        $reverseMap = array_flip($this->mobileModuleSlugMap);
+        return $reverseMap[$moduleSlug] ?? ucfirst(str_replace('-', ' ', $moduleSlug));
     }
 
     public function getSubmoduleName($moduleSlug, $submoduleSlug)
@@ -150,6 +209,46 @@ class SlugService
         return $moduleSubmoduleMap[$moduleSlug][$submoduleSlug] ?? ucfirst(str_replace('-', ' ', $submoduleSlug));
     }
 
+    public function getMobileFeatureName($moduleSlug, $featureSlug)
+    {
+        $moduleFeatureMap = [
+            'absensi' => [
+                'check-in' => 'Check In',
+                'check-out' => 'Check Out'
+            ],
+            'koreksi-kehadiran' => [
+                'koreksi-kehadiran' => 'Koreksi Kehadiran'
+            ],
+            'lembur' => [
+                'pengajuan-form-lembur' => 'Pengajuan Form Lembur',
+                'lembur-sebelum-jadwal' => 'Check In dan Check Out Lembur Sebelum Jadwal Kerja',
+                'lembur-setelah-jadwal' => 'Check In dan Check Out Lembur Setelah Jadwal Kerja'
+            ],
+            'pengajuan-perizinan' => [
+                'pengajuan-perizinan' => 'Pengajuan Perizinan'
+            ],
+            'fitur-lainnya' => [
+                'rekan-kerja' => 'Fitur Rekan Kerja',
+                'perjanjian-kerja' => 'Fitur Perjanjian Kerja',
+                'slip-gaji' => 'Fitur Slip Gaji',
+                'reimbursement' => 'Fitur Reimbursement',
+                'aset-dibawa' => 'Fitur Aset Dibawa',
+                'permintaan-surat' => 'Fitur Permintaan Surat',
+                'kompensasi-benefit' => 'Fitur Kompensasi & Benefit',
+                'pelatihan' => 'Fitur Pelatihan',
+                'pelanggaran' => 'Fitur Pelanggaran'
+            ],
+            'menu-pengaturan' => [
+                'login-biometrik' => 'Login Biometrik',
+                'alarm-pengingat' => 'Alarm / Pengingat Jadwal Kerja',
+                'ganti-kata-sandi' => 'Ganti Kata Sandi',
+                'pilih-bahasa' => 'Pilih Bahasa Aplikasi'
+            ]
+        ];
+
+        return $moduleFeatureMap[$moduleSlug][$featureSlug] ?? ucfirst(str_replace('-', ' ', $featureSlug));
+    }
+
     private function generateSlug($name)
     {
         // Remove 'Modul ' prefix and replace spaces with hyphens
@@ -157,4 +256,4 @@ class SlugService
         return strtolower(str_replace(' ', '-', $cleanedName));
     }
 }
-// app/Services/SlugService.php
+// app\Services\SlugService.php

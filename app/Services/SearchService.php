@@ -37,4 +37,4 @@ class SearchService
         ];
     }
 }
-// app/Services/SearchService.php
+// app\Services\SearchService.php

@@ -21,4 +21,4 @@ class Submodule extends Model
         return $this->belongsTo(Module::class, 'module_id');
     }
 }
-// app/Http\Models\Submodule.php
+// app\Http\Models\Submodule.php

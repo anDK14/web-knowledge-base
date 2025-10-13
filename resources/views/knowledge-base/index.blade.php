@@ -2,15 +2,15 @@
 
 @section('content')
     {{-- Highlight Section --}}
-    <section class="text-center mb-12">
-        <h1 class="text-3xl font-bold mb-4">Selamat Datang di Knowledge Base KelolaHR</h1>
-        <p class="text-gray-600 max-w-2xl mx-auto">
+    <section class="text-center mb-16 pb-12 border-b border-gray-200">
+        <h1 class="text-3xl font-bold mb-6">Selamat Datang di Knowledge Base KelolaHR</h1>
+        <p class="text-gray-600 max-w-2xl mx-auto mb-8">
             Pusat informasi resmi untuk memahami fitur dan panduan penggunaan KelolaHR,
             baik untuk Admin (Website) maupun Karyawan (Aplikasi Mobile).
         </p>
 
         {{-- Search Bar dengan Dropdown Results --}}
-        <div class="mt-8 max-w-2xl mx-auto relative">
+        <div class="mt-8 mb-8 max-w-2xl mx-auto relative">
             <div class="relative">
                 <input 
                     type="text" 
@@ -39,7 +39,7 @@
             </div>
         </div>
 
-        <div class="mt-6 space-x-4">
+        <div class="mt-8 space-x-4">
             <a href="{{ url('/website') }}"
                class="bg-[#045257] text-white px-5 py-3 rounded-lg shadow hover:bg-[#034149] transition-colors">
                 Panduan Website (Admin/HR)
@@ -52,65 +52,127 @@
     </section>
 
     {{-- Quick Access Section --}}
-    <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-6 text-center">Quick Access</h2>
+    <section class="mb-16 pb-12 border-b border-gray-200">
+        <div class="text-center mb-4">
+            <span class="inline-block bg-[#045257]/0 text-[#045257] font-bold text-xs px-2 py-1 rounded-lg border border-[#045257]/20">
+                Quick Access
+            </span>
+        </div>
+
+        <h2 class="text-3xl font-bold mb-4 text-center">Akses Cepat Menu KelolaHR</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-center mb-12">
+            Temukan fitur penting KelolaHR dengan lebih efisien. Quick Access membantu Anda berpindah antar modul secara instan untuk mempercepat pengelolaan data SDM.
+        </p>
         
-        <div class="grid md:grid-cols-3 gap-6">
-            @foreach($processedSubmodules as $item)
-                @php
-                    $submodule = $item['submodule'];
-                    $module = $item['module'];
-                @endphp
-                
-                <a href="{{ url("/website/{$item['module_slug']}/{$item['submodule_slug']}") }}"
-                   class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-[#045257] group">
-                    <div class="flex justify-between items-start mb-2">
-                        <div class="mt-2">
-                            <span class="inline-block bg-[#045257]/0 text-[#045257] font-bold text-xs px-2 py-1 rounded-lg border border-[#045257]/20">
-                                KelolaHR
+        {{-- Grid Layout --}}
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach($allItems as $item)
+                @if($item['type'] === 'website')
+                    {{-- Website Submodule Card --}}
+                    <a href="{{ url("/website/{$item['module_slug']}/{$item['submodule_slug']}") }}"
+                       class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-[#045257] group h-full flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="inline-block bg-[#045257]/0 text-[#045257] font-bold text-xs px-2 py-1 rounded-lg border border-[#045257]/20">
+                                    Website Admin
+                                </span>
+                            </div>
+                            <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                {{ $item['view_count'] }}
                             </span>
                         </div>
-                        <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">
-                            {{ $submodule->view_count }}
-                        </span>
-                    </div>
-                    
-                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#045257] transition-colors">
-                        {{ $submodule->name }}
-                    </h3>
-                    
-                    <div class="mt-2">
-                        <span class="inline-block bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded border border-gray-300">
-                            {{ str_replace('Modul ', '', $module->name) }}
-                        </span>
-                    </div>
-                    
-                    <p class="text-sm text-gray-600 mt-3 leading-relaxed">
-                        {{ Str::limit($submodule->description, 70) }}
-                    </p>
-                    
-                    <div class="mt-4 flex items-center text-[#045257] text-sm font-medium">
-                        <span>Buka panduan</span>
-                        <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" 
-                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </div>
-                </a>
+                        
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#045257] transition-colors mb-3 flex-grow">
+                            {{ $item['submodule']->name }}
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <span class="inline-block bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded border border-gray-300">
+                                {{ str_replace('Modul ', '', $item['module']->name) }}
+                            </span>
+                        </div>
+                        
+                        <p class="text-sm text-gray-600 mb-6 leading-relaxed flex-grow">
+                            {{ Str::limit($item['submodule']->description, 70) }}
+                        </p>
+                        
+                        <div class="flex items-center text-[#045257] text-sm font-medium">
+                            <span>Buka panduan</span>
+                            <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" 
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </a>
+                @else
+                    {{-- Mobile Feature Card --}}
+                    <a href="{{ url("/mobile/{$item['module_slug']}/{$item['feature_slug']}") }}"
+                       class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-[#FC9E49] group h-full flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="inline-block bg-[#FC9E49]/0 text-[#FC9E49] font-bold text-xs px-2 py-1 rounded-lg border border-[#FC9E49]/20">
+                                    Mobile Karyawan
+                                </span>
+                            </div>
+                            <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                {{ $item['view_count'] }}
+                            </span>
+                        </div>
+                        
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#FC9E49] transition-colors mb-3 flex-grow">
+                            {{ $item['feature']->name }}
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <span class="inline-block bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded border border-gray-300">
+                                {{ $item['module']->name }}
+                            </span>
+                        </div>
+                        
+                        <p class="text-sm text-gray-600 mb-6 leading-relaxed flex-grow">
+                            {{ Str::limit($item['feature']->description ?? 'Panduan penggunaan fitur mobile', 70) }}
+                        </p>
+                        
+                        <div class="flex items-center text-[#FC9E49] text-sm font-medium">
+                            <span>Buka panduan</span>
+                            <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" 
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </a>
+                @endif
             @endforeach
 
             {{-- Fallback message --}}
-            @if($processedSubmodules->isEmpty())
-                <div class="col-span-3 text-center py-8">
-                    <p class="text-gray-500 text-lg">Tidak ada submodule yang tersedia saat ini.</p>
+            @if($allItems->isEmpty())
+                <div class="col-span-3 text-center py-12">
+                    <p class="text-gray-500 text-lg">Tidak ada konten yang tersedia saat ini.</p>
                 </div>
             @endif
         </div>
     </section>
 
     {{-- FAQ Section --}}
-    <section class="max-w-4xl mx-auto">
-        <h2 class="text-2xl font-semibold mb-8 text-center">Pertanyaan Umum (FAQ)</h2>
+    <section class="max-w-4xl mx-auto pb-8">
+        <div class="text-center mb-4">
+            <span class="inline-block bg-[#045257]/0 text-[#045257] font-bold text-xs px-2 py-1 rounded-lg border border-[#045257]/20">
+                Frequently Asked Questions
+            </span>
+        </div>
+
+        <h2 class="text-3xl font-bold mb-4 text-center">Sumber Informasi dan Panduan Lengkap Pengelolaan Sistem</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-center mb-12">
+            Optimalkan kinerja dan efisiensi operasional HR Anda bersama KelolaHR by Vascomm. Pelajari berbagai modul dan fitur yang tersedia melalui panduan terstruktur dan mudah diikuti, sehingga tim Anda dapat bekerja lebih efektif dari hari ke hari.
+        </p>
         
         <div class="bg-white rounded-xl shadow">
             @foreach([

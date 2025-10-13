@@ -10,7 +10,7 @@ class Module extends Model
     use HasFactory;
 
     protected $table = 'modules';
-    protected $fillable = ['name', 'description', 'icon', 'view_count'];
+    protected $fillable = ['name', 'description'];
     
     // Nonaktifkan timestamps
     public $timestamps = false;
@@ -21,4 +21,4 @@ class Module extends Model
         return $this->hasMany(Submodule::class, 'module_id');
     }
 }
-// app/Http\Models\Module.php
+// app\Http\Models\Module.php

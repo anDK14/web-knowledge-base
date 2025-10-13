@@ -1,4 +1,3 @@
-// public/js/search-handler.js
 class SearchHandler {
     constructor(config) {
         this.searchInput = document.getElementById(config.inputId);
@@ -192,3 +191,4 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+// public/js/search-handler.js

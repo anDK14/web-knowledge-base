@@ -1,0 +1,43 @@
+@extends('layouts.app')
+
+@section('content')
+    <section class="text-center mb-12">
+        <h1 class="text-3xl font-bold mb-4">Panduan Aplikasi Mobile Karyawan</h1>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+            Panduan lengkap untuk karyawan dalam menggunakan fitur-fitur aplikasi mobile KelolaHR.
+        </p>
+    </section>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @foreach($processedModules as $item)
+            <a href="{{ url("/mobile/{$item['slug']}") }}" 
+               class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-[#FC9E49] group">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="inline-block bg-[#FC9E49]/0 text-[#FC9E49] font-bold text-xs px-2 py-1 rounded-lg border border-[#FC9E49]/20">
+                            Mobile Karyawan
+                        </span>
+                    </div>
+                    <span class="bg-[#FC9E49] text-white text-sm px-3 py-1 rounded-full">
+                        {{ $item['features_count'] }} Fitur
+                    </span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#FC9E49] transition-colors">
+                    {{ $item['display_name'] }}
+                </h3>
+                <p class="text-sm text-gray-600 mt-2">{{ $item['module']->description }}</p>
+                <div class="mt-4 flex items-center text-[#FC9E49] text-sm font-medium">
+                    <span>Lihat panduan</span>
+                    <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </a>
+        @endforeach
+    </div>
+
+    <div class="mt-10">
+        <a href="{{ url('/') }}" class="text-[#FC9E49] hover:underline">← Kembali ke Beranda</a>
+    </div>
+@endsection

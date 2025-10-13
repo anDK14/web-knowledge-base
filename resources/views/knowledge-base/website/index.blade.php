@@ -2,7 +2,7 @@
 
 @section('content')
     <section class="text-center mb-12">
-        <h1 class="text-3xl font-bold mb-4">Panduan Website KelolaHR</h1>
+        <h1 class="text-3xl font-bold mb-4">Panduan Website Admin</h1>
         <p class="text-gray-600 max-w-2xl mx-auto">
             Panduan lengkap untuk Admin dan HR dalam mengelola sistem KelolaHR melalui website.
         </p>
@@ -15,11 +15,11 @@
                 <div class="flex justify-between items-start mb-3">
                     <div>
                         <span class="inline-block bg-[#045257]/0 text-[#045257] font-bold text-xs px-2 py-1 rounded-lg border border-[#045257]/20">
-                            KelolaHR
+                            Website Admin
                         </span>
                     </div>
-                    <span class="bg-[#045257] text-white text-xs w-8 h-8 rounded-full flex items-center justify-center">
-                        {{ $item['submodules_count'] }}
+                    <span class="bg-[#045257] text-white text-sm px-3 py-1 rounded-full">
+                        {{ $item['submodules_count'] }} Fitur
                     </span>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#045257] transition-colors">

@@ -8,7 +8,7 @@
                 <p class="text-gray-600">{{ $module->description }}</p>
             </div>
             <span class="bg-[#045257] text-white text-sm px-3 py-1 rounded-full">
-                {{ $processedSubmodules->count() }} Sub-Modul
+                {{ $processedSubmodules->count() }} Fitur
             </span>
         </div>
     </section>
@@ -20,10 +20,14 @@
                 <div class="flex justify-between items-start mb-3">
                     <div>
                         <span class="inline-block bg-[#045257]/0 text-[#045257] font-bold text-xs px-2 py-1 rounded-lg border border-[#045257]/20">
-                            KelolaHR
+                            Website Admin
                         </span>
                     </div>
-                    <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">
+                    <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
                         {{ $item['submodule']->view_count }}
                     </span>
                 </div>

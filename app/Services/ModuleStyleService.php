@@ -51,6 +51,40 @@ class ModuleStyleService
     }
 
     /**
+     * Get mobile module color for UI consistency
+     */
+    public function getMobileModuleColor($moduleName)
+    {
+        $colorMap = [
+            'Absensi' => 'blue',
+            'Koreksi Kehadiran' => 'green',
+            'Lembur' => 'yellow',
+            'Pengajuan Perizinan' => 'purple',
+            'Fitur Lainnya' => 'indigo',
+            'Menu Pengaturan' => 'gray'
+        ];
+
+        return $colorMap[$moduleName] ?? 'blue';
+    }
+
+    /**
+     * Get mobile module icon for UI consistency
+     */
+    public function getMobileModuleIcon($moduleName)
+    {
+        $iconMap = [
+            'Absensi' => '📱',
+            'Koreksi Kehadiran' => '✏️',
+            'Lembur' => '💼',
+            'Pengajuan Perizinan' => '📋',
+            'Fitur Lainnya' => '🔧',
+            'Menu Pengaturan' => '⚙️'
+        ];
+
+        return $iconMap[$moduleName] ?? '📱';
+    }
+
+    /**
      * Get all module styles (color and icon) in one call
      */
     public function getModuleStyles($moduleName)
@@ -60,4 +94,16 @@ class ModuleStyleService
             'icon' => $this->getModuleIcon($moduleName)
         ];
     }
+
+    /**
+     * Get all mobile module styles (color and icon) in one call
+     */
+    public function getMobileModuleStyles($moduleName)
+    {
+        return [
+            'color' => $this->getMobileModuleColor($moduleName),
+            'icon' => $this->getMobileModuleIcon($moduleName)
+        ];
+    }
 }
+// app\Services\ModuleStyleService.php
