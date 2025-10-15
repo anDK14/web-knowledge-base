@@ -1,54 +1,140 @@
-@extends('layouts.app')
+@extends('knowledge-base.website.submodule-base')
 
-@section('content')
-    <div class="max-w-4xl mx-auto">
-        <!-- Judul Halaman -->
-        <h1 class="text-3xl font-bold mb-4">🏬 Manajemen Cabang</h1>
-        <p class="text-gray-600 mb-6">
-            Modul ini digunakan untuk mengelola data cabang perusahaan. Admin dapat menambahkan, mengedit, 
-            atau menghapus cabang serta mengatur hubungannya dengan lokasi dan divisi.
-        </p>
-
-        <!-- Highlight Section -->
-        <div class="bg-green-50 p-6 rounded-lg border border-green-200 mb-8">
-            <h2 class="text-xl font-semibold text-green-700 mb-2">✨ Fitur Utama</h2>
-            <ul class="list-disc list-inside text-gray-700 space-y-1">
-                <li>Tambah cabang baru dengan detail lengkap</li>
-                <li>Edit informasi cabang (nama, alamat, telepon, email)</li>
-                <li>Hapus cabang yang sudah tidak aktif</li>
-                <li>Integrasi dengan modul <strong>Lokasi</strong> dan <strong>Divisi</strong></li>
-                <li>Atur manager cabang dari data karyawan</li>
-            </ul>
-        </div>
-
-        <!-- Panduan Langkah -->
-        <h2 class="text-2xl font-bold mb-4">📖 Panduan Penggunaan</h2>
-        <ol class="list-decimal list-inside space-y-2 text-gray-700 mb-8">
-            <li>Masuk ke menu <strong>Master Data > Manajemen Cabang</strong>.</li>
-            <li>Klik tombol <strong>Tambah Cabang</strong> untuk membuat data baru.</li>
-            <li>Isi detail cabang (nama, alamat, telepon, email, lokasi).</li>
-            <li>Pilih manager cabang dari daftar karyawan yang tersedia.</li>
-            <li>Simpan perubahan untuk menyimpan data ke sistem.</li>
-            <li>Gunakan ikon <strong>Edit</strong> untuk mengubah data cabang.</li>
-            <li>Gunakan ikon <strong>Hapus</strong> jika cabang sudah tidak aktif.</li>
-        </ol>
-
-        <!-- Contoh Tampilan -->
-        <h2 class="text-2xl font-bold mb-4">🖼️ Contoh Tampilan</h2>
-        <div class="bg-white border rounded-lg shadow p-6 mb-8">
-            <img src="https://via.placeholder.com/800x400?text=Screenshot+Manajemen+Cabang" 
-                 alt="Contoh Manajemen Cabang" 
-                 class="rounded-lg border">
-            <p class="text-sm text-gray-500 mt-3">Contoh tampilan daftar cabang dalam sistem KelolaHR.</p>
-        </div>
-
-        <!-- Navigasi Bawah -->
-        <div class="flex justify-between items-center">
-            <a href="{{ url('/website/master-data') }}" 
-               class="text-blue-600 hover:underline">← Kembali ke Master Data</a>
+@section('fitur-utama')
+    <div class="space-y-6">
+        <div class="grid gap-4">
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 1,
+                'title' => 'Tambah Cabang Baru',
+                'description' => 'Menambahkan data cabang baru beserta informasi lengkap seperti nama, kota, alamat, dan kontak'
+            ])
             
-            <a href="{{ url('/website/master-data/manajemen-divisi') }}" 
-               class="text-blue-600 hover:underline">Lanjut ke: Manajemen Divisi →</a>
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 2,
+                'title' => 'Edit Data Cabang',
+                'description' => 'Mengubah atau memperbarui informasi data cabang yang sudah ada'
+            ])
+            
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 3,
+                'title' => 'Hapus Data Cabang',
+                'description' => 'Menghapus data cabang dari sistem'
+            ])
+            
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 4,
+                'title' => 'Aktif/Nonaktif Cabang',
+                'description' => 'Mengubah status aktif atau nonaktif cabang'
+            ])
+            
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 5,
+                'title' => 'Kelola Wilayah Cabang',
+                'description' => 'Mengatur wilayah operasional cabang sesuai struktur perusahaan'
+            ])
+        </div>
+    </div>
+@endsection
+
+@section('panduan-langkah')
+    <div class="space-y-8">
+        <!-- Akses Menu -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 1,
+            'title' => 'Akses Menu Manajemen Cabang',
+            'steps' => [
+                'Pada halaman utama (Home Page), klik ikon menu di pojok kiri atas',
+                'Sidebar akan muncul di sisi kiri layar',
+                'Klik kolom pencarian pada sidebar dan ketik: "Manajemen Cabang"',
+                'Pilih hasil pencarian yang muncul untuk masuk ke halaman Dashboard Manajemen Cabang'
+            ]
+        ])
+
+        <!-- Tampilan Dashboard Cabang -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 2,
+            'title' => 'Tampilan Dashboard Cabang',
+            'steps' => [
+                'Show Entries: menentukan jumlah data yang ditampilkan dalam satu halaman (10, 25, 50, All)',
+                'Search: fitur pencarian untuk mencari data cabang berdasarkan kata kunci tertentu',
+                'Tabel Data Cabang: menampilkan informasi cabang yang telah diinput',
+                'Tombol Aksi: setiap baris data memiliki tombol Edit, Delete, dan Active/Deactive'
+            ]
+        ])
+
+        <!-- Menambahkan Data Cabang Baru -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 3,
+            'title' => 'Menambahkan Data Cabang Baru',
+            'steps' => [
+                'Klik tombol Tambah (biasanya ikon "+" atau "Add") pada dashboard',
+                [
+                    'main' => 'Akan diarahkan ke halaman Tambah Cabang dengan dua bagian utama:',
+                    'sub' => [
+                        'Data Cabang: masukkan informasi seperti Nama Cabang, Kota, Alamat, Kontak, dll.',
+                        'Wilayah: pilih atau input wilayah operasional cabang sesuai struktur perusahaan'
+                    ]
+                ],
+                'Setelah seluruh data terisi dengan benar, klik tombol Simpan',
+                'Data akan secara otomatis ditambahkan ke dalam tabel pada dashboard utama'
+            ]
+        ])
+
+        <!-- Aksi Pengelolaan Data Cabang -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 4,
+            'title' => 'Aksi Pengelolaan Data Cabang',
+            'steps' => [
+                'Edit: mengubah atau memperbarui informasi data cabang yang sudah ada',
+                'Delete: menghapus data cabang dari sistem',
+                'Active/Deactive: mengubah status aktif cabang (misalnya, jika cabang sudah tidak beroperasi)'
+            ]
+        ])
+    </div>
+@endsection
+
+@section('contoh-tampilan')
+    <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            @include('knowledge-base.website.[partials].image-showcase', [
+                'title' => 'Dashboard Manajemen Cabang',
+                'imageSrc' => 'images/kb/manajemen-cabang/dashboard-cabang.png',
+                'imageAlt' => 'Dashboard Manajemen Cabang',
+                'description' => 'Tampilan daftar cabang dengan fitur pencarian, show entries, dan tombol aksi'
+            ])
+            
+            @include('knowledge-base.website.[partials].image-showcase', [
+                'title' => 'Form Tambah Cabang',
+                'imageSrc' => 'images/kb/manajemen-cabang/form-tambah-cabang.png',
+                'imageAlt' => 'Form Tambah Cabang',
+                'description' => 'Form untuk menambah cabang baru dengan bagian data cabang dan wilayah'
+            ])
+
+            @include('knowledge-base.website.[partials].image-showcase', [
+                'title' => 'Menu Aksi Cabang',
+                'imageSrc' => 'images/kb/manajemen-cabang/menu-aksi.png',
+                'imageAlt' => 'Menu Aksi Cabang',
+                'description' => 'Tombol aksi untuk mengedit, menghapus, dan mengaktifkan/nonaktifkan cabang'
+            ])
+        </div>
+    </div>
+@endsection
+
+@section('tip-box')
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <h4 class="font-semibold text-blue-800 mb-2">Tips Penggunaan:</h4>
+        <ul class="text-blue-700 space-y-1 text-sm">
+            <li>• Gunakan fitur Search untuk mempercepat pencarian cabang tertentu</li>
+            <li>• Pastikan semua kolom wajib diisi saat menambahkan data cabang baru</li>
+            <li>• Cek kembali data yang akan diedit atau dihapus untuk menghindari kesalahan input</li>
+            <li>• Pastikan Anda memiliki hak akses yang sesuai untuk menambah, mengedit, atau menghapus data cabang</li>
+        </ul>
+        
+        <div class="mt-4 pt-4 border-t border-blue-200">
+            <h4 class="font-semibold text-blue-800 mb-2">Kontak Bantuan:</h4>
+            <p class="text-blue-700 text-sm">
+                Jika Anda mengalami kendala dalam penggunaan fitur Manajemen Cabang, silakan hubungi tim IT atau admin sistem perusahaan Anda.
+            </p>
         </div>
     </div>
 @endsection

@@ -1,54 +1,136 @@
-@extends('layouts.app')
+@extends('knowledge-base.website.submodule-base')
 
-@section('content')
-    <div class="max-w-4xl mx-auto">
-        <!-- Judul Halaman -->
-        <h1 class="text-3xl font-bold mb-4">📂 Manajemen Divisi</h1>
-        <p class="text-gray-600 mb-6">
-            Modul ini digunakan untuk mengelola struktur divisi dalam perusahaan. Admin dapat membuat, 
-            mengedit, atau menghapus divisi serta mengatur hierarki dan hubungan antar divisi.
-        </p>
-
-        <!-- Highlight Section -->
-        <div class="bg-purple-50 p-6 rounded-lg border border-purple-200 mb-8">
-            <h2 class="text-xl font-semibold text-purple-700 mb-2">✨ Fitur Utama</h2>
-            <ul class="list-disc list-inside text-gray-700 space-y-1">
-                <li>Buat struktur divisi dengan hierarki yang jelas</li>
-                <li>Edit informasi divisi (nama, deskripsi, parent divisi)</li>
-                <li>Hapus divisi yang sudah tidak digunakan</li>
-                <li>Atur kepala divisi dari data karyawan</li>
-                <li>Integrasi dengan modul <strong>Cabang</strong> dan <strong>Karyawan</strong></li>
-            </ul>
-        </div>
-
-        <!-- Panduan Langkah -->
-        <h2 class="text-2xl font-bold mb-4">📖 Panduan Penggunaan</h2>
-        <ol class="list-decimal list-inside space-y-2 text-gray-700 mb-8">
-            <li>Masuk ke menu <strong>Master Data > Manajemen Divisi</strong>.</li>
-            <li>Klik tombol <strong>Tambah Divisi</strong> untuk membuat data baru.</li>
-            <li>Isi detail divisi (nama, kode, deskripsi, divisi induk).</li>
-            <li>Pilih kepala divisi dari daftar karyawan yang tersedia.</li>
-            <li>Tentukan cabang tempat divisi tersebut berada.</li>
-            <li>Simpan perubahan untuk menyimpan data ke sistem.</li>
-            <li>Gunakan drag & drop untuk mengatur hierarki divisi.</li>
-        </ol>
-
-        <!-- Contoh Tampilan -->
-        <h2 class="text-2xl font-bold mb-4">🖼️ Contoh Tampilan</h2>
-        <div class="bg-white border rounded-lg shadow p-6 mb-8">
-            <img src="https://via.placeholder.com/800x400?text=Screenshot+Manajemen+Divisi" 
-                 alt="Contoh Manajemen Divisi" 
-                 class="rounded-lg border">
-            <p class="text-sm text-gray-500 mt-3">Contoh tampilan struktur divisi dalam sistem KelolaHR.</p>
-        </div>
-
-        <!-- Navigasi Bawah -->
-        <div class="flex justify-between items-center">
-            <a href="{{ url('/website/master-data') }}" 
-               class="text-blue-600 hover:underline">← Kembali ke Master Data</a>
+@section('fitur-utama')
+    <div class="space-y-6">
+        <div class="grid gap-4">
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 1,
+                'title' => 'Tambah Divisi Baru',
+                'description' => 'Membuat divisi baru beserta sub divisi dalam struktur organisasi'
+            ])
             
-            <a href="{{ url('/website/master-data/manajemen-karyawan') }}" 
-               class="text-blue-600 hover:underline">Lanjut ke: Manajemen Karyawan →</a>
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 2,
+                'title' => 'Kelola Sub Divisi',
+                'description' => 'Menambah dan mengelola sub divisi dalam setiap divisi'
+            ])
+            
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 3,
+                'title' => 'Edit Data Divisi',
+                'description' => 'Memperbarui informasi divisi dan sub divisi yang sudah ada'
+            ])
+            
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 4,
+                'title' => 'Aktif/Nonaktif Divisi',
+                'description' => 'Mengubah status aktif atau nonaktif divisi'
+            ])
+            
+            @include('knowledge-base.website.[partials].card', [
+                'number' => 5,
+                'title' => 'Detail Sub Divisi',
+                'description' => 'Melihat rincian lengkap sub divisi dalam setiap departemen'
+            ])
         </div>
+    </div>
+@endsection
+
+@section('panduan-langkah')
+    <div class="space-y-8">
+        <!-- Akses Menu -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 1,
+            'title' => 'Akses Menu Manajemen Divisi',
+            'steps' => [
+                'Pada tampilan Home Page, klik tombol ☰ di sebelah kiri atas platform',
+                'Klik kotak pencarian dan ketik keyword "Manajemen Divisi"',
+                'Klik hasil pencarian yang ditemukan untuk masuk ke dashboard Manajemen Divisi'
+            ]
+        ])
+
+        <!-- Menambah Divisi Baru -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 2,
+            'title' => 'Menambah Divisi Baru',
+            'steps' => [
+                'Klik tombol "Tambah Divisi" di pojok kanan atas',
+                'Input nama divisi utama pada kotak "Nama Divisi"',
+                'Tambahkan sub divisi pada kotak "Subdivisi"',
+                'Klik tombol "Simpan" untuk menyimpan data divisi',
+                'Tampilan akan kembali ke halaman Data Divisi dengan data baru tersimpan'
+            ]
+        ])
+
+        <!-- Mengelola Sub Divisi -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 3,
+            'title' => 'Mengelola Sub Divisi',
+            'steps' => [
+                'Klik tombol ⋮ pada kolom divisi yang ingin dikelola',
+                'Pilih "Detail" untuk melihat sub divisi',
+                'Pada halaman Detail Subdivisi, klik tombol "Tambah" untuk menambah sub divisi baru',
+                'Klik ikon edit ✎ untuk mengubah nama sub divisi',
+                'Atur susunan sub divisi sesuai kebutuhan struktur organisasi'
+            ]
+        ])
+
+        <!-- Menggunakan Fitur Pencarian dan Filter -->
+        @include('knowledge-base.website.[partials].step-guide', [
+            'number' => 4,
+            'title' => 'Menggunakan Fitur Pencarian dan Filter',
+            'steps' => [
+                'Gunakan kotak "Search" untuk mencari divisi dengan keyword tertentu',
+                'Gunakan "Tools Show" di kiri atas untuk mengatur jumlah data yang ditampilkan',
+                'Pilih tampilan data: 10, 25, 50, atau All sesuai kebutuhan'
+            ]
+        ])
+    </div>
+@endsection
+
+@section('contoh-tampilan')
+    <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            @include('knowledge-base.website.[partials].image-showcase', [
+                'title' => 'Dashboard Manajemen Divisi',
+                'imageSrc' => 'images/kb/manajemen-divisi/dashboard-divisi.png',
+                'imageAlt' => 'Dashboard Manajemen Divisi',
+                'description' => 'Tampilan daftar divisi dengan fitur pencarian dan pengaturan tampilan data'
+            ])
+            
+            @include('knowledge-base.website.[partials].image-showcase', [
+                'title' => 'Form Tambah Divisi',
+                'imageSrc' => 'images/kb/manajemen-divisi/form-tambah-divisi.png',
+                'imageAlt' => 'Form Tambah Divisi',
+                'description' => 'Form untuk menambah divisi baru beserta sub divisi'
+            ])
+
+            @include('knowledge-base.website.[partials].image-showcase', [
+                'title' => 'Detail Sub Divisi',
+                'imageSrc' => 'images/kb/manajemen-divisi/detail-subdivisi.png',
+                'imageAlt' => 'Detail Sub Divisi',
+                'description' => 'Halaman detail untuk mengelola sub divisi dalam suatu divisi'
+            ])
+
+            @include('knowledge-base.website.[partials].image-showcase', [
+                'title' => 'Menu Aksi Divisi',
+                'imageSrc' => 'images/kb/manajemen-divisi/menu-aksi.png',
+                'imageAlt' => 'Menu Aksi Divisi',
+                'description' => 'Tombol aksi untuk mengedit, menonaktifkan, dan melihat detail divisi'
+            ])
+        </div>
+    </div>
+@endsection
+
+@section('tip-box')
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <h4 class="font-semibold text-blue-800 mb-2">Tips Penting:</h4>
+        <ul class="text-blue-700 space-y-1 text-sm">
+            <li>• Pastikan struktur divisi dan sub divisi sesuai dengan organisasi perusahaan</li>
+            <li>• Gunakan nama divisi yang jelas dan mudah dipahami</li>
+            <li>• Nonaktifkan divisi yang sudah tidak digunakan daripada menghapusnya</li>
+            <li>• Manfaatkan fitur search untuk menemukan divisi dengan cepat</li>
+            <li>• Update data divisi secara berkala mengikuti perubahan struktur organisasi</li>
+        </ul>
     </div>
 @endsection

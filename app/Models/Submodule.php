@@ -10,15 +10,34 @@ class Submodule extends Model
     use HasFactory;
 
     protected $table = 'submodules';
-    protected $fillable = ['module_id', 'name', 'description', 'view_count'];
-    
+
+    protected $fillable = [
+        'module_id',
+        'name',
+        'description',
+        'view_count',
+    ];
+
     // Nonaktifkan timestamps
     public $timestamps = false;
 
-    // Definisikan relationship ke Module
+    /**
+     * Relasi ke tabel modules
+     */
     public function module()
     {
         return $this->belongsTo(Module::class, 'module_id');
     }
+
+    /**
+     * (Opsional) Static helper untuk pencarian submodule
+     * -> bisa dipanggil langsung dari controller atau service
+     */
+    public static function searchByName($query)
+    {
+        return self::with('module')
+            ->where('name', 'LIKE', "%{$query}%")
+            ->get();
+    }
 }
-// app\Http\Models\Submodule.php
+// app\Models\Submodule.php

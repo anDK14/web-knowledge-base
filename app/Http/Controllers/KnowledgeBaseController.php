@@ -6,6 +6,7 @@ use App\Services\SearchService;
 use App\Services\SlugService;
 use App\Repositories\ModuleRepository;
 use App\Repositories\SubmoduleRepository;
+use App\Models\Faq;
 use Illuminate\Http\Request;
 
 class KnowledgeBaseController extends Controller
@@ -104,7 +105,9 @@ class KnowledgeBaseController extends Controller
             ->take(6);
     }
 
-    return view('knowledge-base.index', compact('allItems'));
+    $faqs = \App\Models\Faq::getRandomFaqs(10);
+
+    return view('knowledge-base.index', compact('allItems', 'faqs'));
 }
 
     public function websiteIndex()
@@ -142,16 +145,12 @@ class KnowledgeBaseController extends Controller
     }
 
     public function search(Request $request)
-    {
-        $query = $request->get('q');
-        
-        if (strlen($query) < 2) {
-            return response()->json([]);
-        }
+{
+    $query = $request->input('q');
+    $results = $this->searchService->searchAll($query);
+    return response()->json($results);
+}
 
-        $results = $this->searchService->searchSubmodules($query);
-        return response()->json($results);
-    }
 
     public function moduleDetail($moduleSlug)
     {
