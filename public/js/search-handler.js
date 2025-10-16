@@ -26,6 +26,22 @@ class SearchHandler {
                 this.hideResults();
             }
         });
+
+        // Handle mobile specific behavior
+        this.handleMobileBehavior();
+    }
+
+    handleMobileBehavior() {
+        // Check if this is mobile search
+        const isMobileSearch = this.searchInput.id === 'mobileNavbarSearchInput';
+        
+        if (isMobileSearch) {
+            // Adjust results position for mobile
+            this.searchResults.style.width = 'calc(100vw - 2rem)';
+            this.searchResults.style.left = '0';
+            this.searchResults.style.right = '0';
+            this.searchResults.style.margin = '0.5rem 1rem';
+        }
     }
 
     handleSearch(e) {
@@ -199,12 +215,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Initialize navbar search
+    // Initialize navbar desktop search
     if (document.getElementById('navbarSearchInput')) {
         new SearchHandler({
             inputId: 'navbarSearchInput',
             resultsId: 'navbarSearchResults',
             closeId: 'navbarCloseSearch'
+        });
+    }
+    
+    // Initialize navbar mobile search
+    if (document.getElementById('mobileNavbarSearchInput')) {
+        new SearchHandler({
+            inputId: 'mobileNavbarSearchInput',
+            resultsId: 'mobileNavbarSearchResults',
+            closeId: 'mobileNavbarCloseSearch'
         });
     }
 });

@@ -182,3 +182,4 @@ html {
     scroll-behavior: smooth;
 }
 </style>
+<!-- resources\views\knowledge-base\website\[partials]\sidebar.blade.php -->

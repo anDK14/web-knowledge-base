@@ -21,3 +21,4 @@
         <p class="text-gray-600 text-sm mt-1">{{ $description }}</p>
     </div>
 </div>
+<!-- resources\views\knowledge-base\website\[partials]\card.blade.php -->

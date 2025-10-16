@@ -30,3 +30,4 @@
         @endif
     </div>
 </div>
+<!-- resources\views\knowledge-base\website\[partials]\image-showcase.blade.php -->

@@ -111,22 +111,22 @@ class SlugService
         
         // Lembur
         'Pengajuan Form Lembur' => 'pengajuan-form-lembur',
-        'Check In dan Check Out Lembur Sebelum Jadwal Kerja' => 'lembur-sebelum-jadwal',
-        'Check In dan Check Out Lembur Setelah Jadwal Kerja' => 'lembur-setelah-jadwal',
+        'Check In dan Check Out Lembur Sebelum Jadwal Kerja' => 'check-in-dan-check-out-lembur-sebelum-jadwal-kerja',
+        'Check In dan Check Out Lembur Setelah Jadwal Kerja' => 'check-in-dan-check-out-lembur-setelah-Jadwal-kerja',
         
         // Pengajuan Perizinan
         'Pengajuan Perizinan' => 'pengajuan-perizinan',
         
         // Fitur Lainnya
-        'Fitur Rekan Kerja' => 'rekan-kerja',
-        'Fitur Perjanjian Kerja' => 'perjanjian-kerja',
-        'Fitur Slip Gaji' => 'slip-gaji',
-        'Fitur Reimbursement' => 'reimbursement',
-        'Fitur Aset Dibawa' => 'aset-dibawa',
-        'Fitur Permintaan Surat' => 'permintaan-surat',
-        'Fitur Kompensasi & Benefit' => 'kompensasi-benefit',
-        'Fitur Pelatihan' => 'pelatihan',
-        'Fitur Pelanggaran' => 'pelanggaran',
+        'Fitur Rekan Kerja' => 'fitur-rekan-kerja',
+        'Fitur Perjanjian Kerja' => 'fitur-perjanjian-kerja',
+        'Fitur Slip Gaji' => 'fitur-slip-gaji',
+        'Fitur Reimbursement' => 'fitur-reimbursement',
+        'Fitur Aset Dibawa' => 'fitur-aset-dibawa',
+        'Fitur Permintaan Surat' => 'fitur-permintaan-surat',
+        'Fitur Kompensasi & Benefit' => 'fitur-kompensasi-benefit',
+        'Fitur Pelatihan' => 'fitur-pelatihan',
+        'Fitur Pelanggaran' => 'fitur-pelanggaran',
         
         // Menu Pengaturan
         'Login Biometrik' => 'login-biometrik',
@@ -168,46 +168,83 @@ class SlugService
     }
 
     public function getSubmoduleName($moduleSlug, $submoduleSlug)
-    {
-        $moduleSubmoduleMap = [
-            'master-data' => [
-                'manajemen-lokasi'   => 'Manajemen Lokasi',
-                'manajemen-cabang'   => 'Manajemen Cabang',
-                'manajemen-divisi'   => 'Manajemen Divisi',
-                'manajemen-karyawan' => 'Manajemen Karyawan',
-                'manajemen-jabatan'  => 'Manajemen Jabatan'
-            ],
-            'kehadiran' => [
-                'hari-kerja-bulanan' => 'Hari Kerja Bulanan',
-                'manajemen-jadwal'   => 'Manajemen Jadwal',
-                'assignment-jadwal'  => 'Assignment Jadwal',
-                'koreksi-kehadiran'  => 'Manajemen Koreksi Kehadiran',
-                'cuti-alasan-penting'=> 'Manajemen Cuti Alasan Penting',
-                'leave'              => 'Manajemen Leave',
-                'lembur'             => 'Manajemen Lembur',
-                'laporan-kehadiran'  => 'Laporan Kehadiran',
-                'perjalanan-dinas'   => 'Perjalanan Dinas'
-            ],
-            'pemberitahuan' => [
-                'manajemen-pengumuman' => 'Manajemen Pengumuman'
-            ],
-            'payroll' => [
-                'manajemen-reimbursement' => 'Manajemen Reimbursement',
-                'manajemen-bonus' => 'Manajemen Bonus',
-                'manajemen-thr' => 'Manajemen THR',
-                'manajemen-kategori-bonus' => 'Manajemen Kategori Bonus',
-                'laporan-payroll' => 'Laporan Payroll'
-            ],
-            'inventory' => [
-                'master-jenis-inventori' => 'Master Jenis Inventori',
-                'manajemen-inventori' => 'Manajemen Inventori',
-                'manajemen-handover-inventori' => 'Manajemen Handover Inventori'
-            ]
-            // Tambahkan mapping untuk module lainnya sesuai kebutuhan
-        ];
+{
+    $moduleSubmoduleMap = [
+        'master-data' => [
+            'manajemen-lokasi' => 'Manajemen Lokasi',
+            'manajemen-cabang' => 'Manajemen Cabang', 
+            'manajemen-divisi' => 'Manajemen Divisi',
+            'manajemen-jabatan' => 'Manajemen Jabatan',
+            'manajemen-karyawan' => 'Manajemen Karyawan'
+        ],
+        'kehadiran' => [
+            'hari-kerja-bulanan' => 'Hari Kerja Bulanan',
+            'manajemen-jadwal' => 'Manajemen Jadwal',
+            'assignment-jadwal' => 'Assignment Jadwal',
+            'koreksi-kehadiran' => 'Manajemen Koreksi Kehadiran',
+            'cuti-alasan-penting' => 'Manajemen Cuti Alasan Penting',
+            'leave' => 'Manajemen Leave',
+            'lembur' => 'Manajemen Lembur',
+            'laporan-kehadiran' => 'Laporan Kehadiran',
+            'perjalanan-dinas' => 'Perjalanan Dinas'
+        ],
+        'pemberitahuan' => [
+            'manajemen-pengumuman' => 'Manajemen Pengumuman'
+        ],
+        'payroll' => [
+            'manajemen-reimbursement' => 'Manajemen Reimbursement',
+            'manajemen-bonus' => 'Manajemen Bonus',
+            'manajemen-thr' => 'Manajemen THR',
+            'manajemen-kategori-bonus' => 'Manajemen Kategori Bonus',
+            'laporan-payroll' => 'Laporan Payroll'
+        ],
+        'inventory' => [
+            'master-jenis-inventori' => 'Master Jenis Inventori',
+            'manajemen-inventori' => 'Manajemen Inventori',
+            'manajemen-handover-inventori' => 'Manajemen Handover Inventori'
+        ],
+        'surat' => [
+            'manajemen-master-surat' => 'Manajemen Master Surat',
+            'manajemen-surat' => 'Manajemen Surat'
+        ],
+        'manpower' => [
+            'manajemen-tahapan-hire' => 'Manajemen Tahapan Hire',
+            'manajemen-manpower-planning' => 'Manajemen Manpower Planning',
+            'manajemen-pelatihan' => 'Manajemen Pelatihan'
+        ],
+        'pelanggaran' => [
+            'master-jenis-pelanggaran' => 'Master Jenis Pelanggaran',
+            'manajemen-pelanggaran' => 'Manajemen Pelanggaran'
+        ],
+        'task' => [
+            'manajemen-tugas' => 'Manajemen Tugas'
+        ],
+        'logbook' => [
+            'manajemen-indikator-kuantitas' => 'Manajemen Indikator Kuantitas',
+            'manajemen-logbook' => 'Manajemen Logbook',
+            'validasi-logbook' => 'Validasi Logbook',
+            'laporan-logbook-karyawan' => 'Laporan Logbook Karyawan'
+        ],
+        'penilaian-360' => [
+            'manajemen-core-competency' => 'Manajemen Core Competency',
+            'manajemen-role-competency' => 'Manajemen Role Competency',
+            'manajemen-kompetensi-teknis' => 'Manajemen Kompetensi Teknis',
+            'penilaian-360' => 'Penilaian 360°',
+            'assign-penilaian-360' => 'Assign Penilaian 360°',
+            'laporan-kinerja-karyawan' => 'Laporan Kinerja Karyawan'
+        ],
+        'pengaturan' => [
+            'manajemen-role' => 'Manajemen Role',
+            'setting-absen' => 'Setting Absen',
+            'setting-payroll' => 'Setting Payroll',
+            'setting-bpjs' => 'Setting BPJS',
+            'setting-indeks-penilaian' => 'Setting Indeks Penilaian',
+            'setting-fitur-rekan-kerja' => 'Setting Fitur Rekan Kerja'
+        ]
+    ];
 
-        return $moduleSubmoduleMap[$moduleSlug][$submoduleSlug] ?? ucfirst(str_replace('-', ' ', $submoduleSlug));
-    }
+    return $moduleSubmoduleMap[$moduleSlug][$submoduleSlug] ?? ucfirst(str_replace('-', ' ', $submoduleSlug));
+}
 
     public function getMobileFeatureName($moduleSlug, $featureSlug)
     {

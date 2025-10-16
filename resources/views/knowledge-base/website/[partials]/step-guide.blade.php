@@ -40,3 +40,4 @@
         @endforeach
     </ol>
 </div>
+<!-- resources\views\knowledge-base\website\[partials]\step-guide.blade.php -->
