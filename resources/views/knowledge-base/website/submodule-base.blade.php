@@ -19,7 +19,7 @@
                             <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <a href="{{ route('kb.module.detail', $moduleSlug) }}" 
+                            <a href="{{ route('kb.website.module.detail', $moduleSlug) }}" 
                                class="ml-2 text-gray-500 hover:text-[#045257] transition-colors duration-200">
                                 {{ $module->name }}
                             </a>
@@ -28,7 +28,7 @@
                             <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <span class="ml-2 text-[#045257] font-semibold">{{ $submodule->name }}</span>
+                            <span class="ml-2 text-[#045257] font-semibold">{{ $feature->name }}</span>
                         </li>
                     </ol>
                 </nav>
@@ -38,18 +38,14 @@
                     <div class="flex items-start justify-between">
                         <div class="flex-1">
                             <h1 class="text-3xl font-bold text-[#045257] mb-3 tracking-tight">
-                                {{ $submodule->name }}
+                                {{ $feature->name }}
                             </h1>
                             <div class="flex items-center">
                                 <div class="w-1.5 h-6 bg-[#045257] rounded-full mr-3"></div>
                                 <p class="text-lg text-gray-700 leading-relaxed">
-                                    {{ $submodule->description ?? 'Deskripsi tidak tersedia' }}
+                                    {{ $feature->description ?? 'Deskripsi tidak tersedia' }}
                                 </p>
                             </div>
-                        </div>
-                        <div class="hidden lg:flex items-center space-x-2">
-                            <div class="w-2 h-2 bg-[#045257] rounded-full animate-pulse"></div>
-                            <span class="text-sm text-gray-500">Active</span>
                         </div>
                     </div>
                 </div>
@@ -63,7 +59,7 @@
                         </div>
                         <div class="flex items-center">
                             <div class="w-2 h-2 bg-gray-300 rounded-full mr-2"></div>
-                            <span>{{ $submodule->name }}</span>
+                            <span>{{ $feature->name }}</span>
                         </div>
                     </div>
                 </div>
@@ -152,26 +148,26 @@
                 <!-- Navigasi Halaman -->
                 <div class="mt-8 flex justify-between items-center">
                     <div>
-                        @if($previousSubmodule)
-                            <a href="{{ route('kb.submodule.detail', [$moduleSlug, $previousSubmodule['slug']]) }}" 
+                        @if($previousFeature)
+                            <a href="{{ route('kb.website.feature.detail', [$moduleSlug, $previousFeature['slug']]) }}" 
                                class="group inline-flex items-center px-6 py-3 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-[#045257] hover:text-white hover:border-[#045257] transition-all duration-200 shadow-sm">
                                 <svg class="mr-3 h-4 w-4 text-gray-400 group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                                 </svg>
                                 <div class="text-left">
                                     <div class="text-xs text-gray-500 group-hover:text-white/80 transition-colors">Sebelumnya</div>
-                                    <div class="font-semibold">{{ $previousSubmodule['name'] }}</div>
+                                    <div class="font-semibold">{{ $previousFeature['name'] }}</div>
                                 </div>
                             </a>
                         @endif
                     </div>
                     <div>
-                        @if($nextSubmodule)
-                            <a href="{{ route('kb.submodule.detail', [$moduleSlug, $nextSubmodule['slug']]) }}" 
+                        @if($nextFeature)
+                            <a href="{{ route('kb.website.feature.detail', [$moduleSlug, $nextFeature['slug']]) }}" 
                                class="group inline-flex items-center px-6 py-3 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-[#045257] hover:text-white hover:border-[#045257] transition-all duration-200 shadow-sm">
                                 <div class="text-right">
                                     <div class="text-xs text-gray-500 group-hover:text-white/80 transition-colors">Selanjutnya</div>
-                                    <div class="font-semibold">{{ $nextSubmodule['name'] }}</div>
+                                    <div class="font-semibold">{{ $nextFeature['name'] }}</div>
                                 </div>
                                 <svg class="ml-3 h-4 w-4 text-gray-400 group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -185,4 +181,3 @@
     </div>
 </div>
 @endsection
-<!-- resources\views\knowledge-base\website\submodule-base.blade.php -->

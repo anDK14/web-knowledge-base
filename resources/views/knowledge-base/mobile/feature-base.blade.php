@@ -47,10 +47,6 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="hidden lg:flex items-center space-x-2">
-                            <div class="w-2 h-2 bg-[#FC9E49] rounded-full animate-pulse"></div>
-                            <span class="text-sm text-gray-500">Active</span>
-                        </div>
                     </div>
                 </div>
 
@@ -185,4 +181,3 @@
     </div>
 </div>
 @endsection
-<!-- resources\views\knowledge-base\mobile\feature-base.blade.php -->

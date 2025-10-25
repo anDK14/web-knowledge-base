@@ -4,6 +4,7 @@ namespace App\Services;
 
 class SlugService
 {
+    // Mapping nama module ke slug
     private $moduleSlugMap = [
         'Modul Master Data' => 'master-data',
         'Modul Kehadiran' => 'kehadiran',
@@ -19,6 +20,7 @@ class SlugService
         'Modul Pengaturan' => 'pengaturan'
     ];
 
+    // Mapping nama submodule ke slug
     private $submoduleSlugMap = [
         // Master Data
         'Manajemen Lokasi' => 'manajemen-lokasi',
@@ -92,6 +94,7 @@ class SlugService
         'Setting Fitur Rekan Kerja' => 'setting-fitur-rekan-kerja'
     ];
 
+    // Mapping nama mobile module ke slug
     private $mobileModuleSlugMap = [
         'Absensi' => 'absensi',
         'Koreksi Kehadiran' => 'koreksi-kehadiran',
@@ -101,6 +104,7 @@ class SlugService
         'Menu Pengaturan' => 'menu-pengaturan'
     ];
 
+    // Mapping nama mobile feature ke slug
     private $mobileFeatureSlugMap = [
         // Absensi
         'Check In' => 'check-in',
@@ -135,117 +139,145 @@ class SlugService
         'Pilih Bahasa Aplikasi' => 'pilih-bahasa'
     ];
 
+    // ============================ METHOD GETTER SLUG ============================
+
+    /**
+     * Dapatkan slug untuk module website
+     */
     public function getModuleSlug($moduleName)
     {
         return $this->moduleSlugMap[$moduleName] ?? $this->generateSlug($moduleName);
     }
 
+    /**
+     * Dapatkan slug untuk submodule website
+     */
     public function getSubmoduleSlug($submoduleName)
     {
         return $this->submoduleSlugMap[$submoduleName] ?? $this->generateSlug($submoduleName);
     }
 
+    /**
+     * Dapatkan slug untuk mobile module
+     */
     public function getMobileModuleSlug($moduleName)
     {
         return $this->mobileModuleSlugMap[$moduleName] ?? $this->generateSlug($moduleName);
     }
 
+    /**
+     * Dapatkan slug untuk mobile feature
+     */
     public function getMobileFeatureSlug($featureName)
     {
         return $this->mobileFeatureSlugMap[$featureName] ?? $this->generateSlug($featureName);
     }
 
+    // ============================ METHOD GETTER NAME ============================
+
+    /**
+     * Dapatkan nama module dari slug
+     */
     public function getModuleName($moduleSlug)
     {
         $reverseMap = array_flip($this->moduleSlugMap);
         return $reverseMap[$moduleSlug] ?? 'Modul ' . ucfirst(str_replace('-', ' ', $moduleSlug));
     }
 
+    /**
+     * Dapatkan nama mobile module dari slug
+     */
     public function getMobileModuleName($moduleSlug)
     {
         $reverseMap = array_flip($this->mobileModuleSlugMap);
         return $reverseMap[$moduleSlug] ?? ucfirst(str_replace('-', ' ', $moduleSlug));
     }
 
+    /**
+     * Dapatkan nama submodule dari module slug dan submodule slug
+     */
     public function getSubmoduleName($moduleSlug, $submoduleSlug)
-{
-    $moduleSubmoduleMap = [
-        'master-data' => [
-            'manajemen-lokasi' => 'Manajemen Lokasi',
-            'manajemen-cabang' => 'Manajemen Cabang', 
-            'manajemen-divisi' => 'Manajemen Divisi',
-            'manajemen-jabatan' => 'Manajemen Jabatan',
-            'manajemen-karyawan' => 'Manajemen Karyawan'
-        ],
-        'kehadiran' => [
-            'hari-kerja-bulanan' => 'Hari Kerja Bulanan',
-            'manajemen-jadwal' => 'Manajemen Jadwal',
-            'assignment-jadwal' => 'Assignment Jadwal',
-            'koreksi-kehadiran' => 'Manajemen Koreksi Kehadiran',
-            'cuti-alasan-penting' => 'Manajemen Cuti Alasan Penting',
-            'leave' => 'Manajemen Leave',
-            'lembur' => 'Manajemen Lembur',
-            'laporan-kehadiran' => 'Laporan Kehadiran',
-            'perjalanan-dinas' => 'Perjalanan Dinas'
-        ],
-        'pemberitahuan' => [
-            'manajemen-pengumuman' => 'Manajemen Pengumuman'
-        ],
-        'payroll' => [
-            'manajemen-reimbursement' => 'Manajemen Reimbursement',
-            'manajemen-bonus' => 'Manajemen Bonus',
-            'manajemen-thr' => 'Manajemen THR',
-            'manajemen-kategori-bonus' => 'Manajemen Kategori Bonus',
-            'laporan-payroll' => 'Laporan Payroll'
-        ],
-        'inventory' => [
-            'master-jenis-inventori' => 'Master Jenis Inventori',
-            'manajemen-inventori' => 'Manajemen Inventori',
-            'manajemen-handover-inventori' => 'Manajemen Handover Inventori'
-        ],
-        'surat' => [
-            'manajemen-master-surat' => 'Manajemen Master Surat',
-            'manajemen-surat' => 'Manajemen Surat'
-        ],
-        'manpower' => [
-            'manajemen-tahapan-hire' => 'Manajemen Tahapan Hire',
-            'manajemen-manpower-planning' => 'Manajemen Manpower Planning',
-            'manajemen-pelatihan' => 'Manajemen Pelatihan'
-        ],
-        'pelanggaran' => [
-            'master-jenis-pelanggaran' => 'Master Jenis Pelanggaran',
-            'manajemen-pelanggaran' => 'Manajemen Pelanggaran'
-        ],
-        'task' => [
-            'manajemen-tugas' => 'Manajemen Tugas'
-        ],
-        'logbook' => [
-            'manajemen-indikator-kuantitas' => 'Manajemen Indikator Kuantitas',
-            'manajemen-logbook' => 'Manajemen Logbook',
-            'validasi-logbook' => 'Validasi Logbook',
-            'laporan-logbook-karyawan' => 'Laporan Logbook Karyawan'
-        ],
-        'penilaian-360' => [
-            'manajemen-core-competency' => 'Manajemen Core Competency',
-            'manajemen-role-competency' => 'Manajemen Role Competency',
-            'manajemen-kompetensi-teknis' => 'Manajemen Kompetensi Teknis',
-            'penilaian-360' => 'Penilaian 360°',
-            'assign-penilaian-360' => 'Assign Penilaian 360°',
-            'laporan-kinerja-karyawan' => 'Laporan Kinerja Karyawan'
-        ],
-        'pengaturan' => [
-            'manajemen-role' => 'Manajemen Role',
-            'setting-absen' => 'Setting Absen',
-            'setting-payroll' => 'Setting Payroll',
-            'setting-bpjs' => 'Setting BPJS',
-            'setting-indeks-penilaian' => 'Setting Indeks Penilaian',
-            'setting-fitur-rekan-kerja' => 'Setting Fitur Rekan Kerja'
-        ]
-    ];
+    {
+        $moduleSubmoduleMap = [
+            'master-data' => [
+                'manajemen-lokasi' => 'Manajemen Lokasi',
+                'manajemen-cabang' => 'Manajemen Cabang', 
+                'manajemen-divisi' => 'Manajemen Divisi',
+                'manajemen-jabatan' => 'Manajemen Jabatan',
+                'manajemen-karyawan' => 'Manajemen Karyawan'
+            ],
+            'kehadiran' => [
+                'hari-kerja-bulanan' => 'Hari Kerja Bulanan',
+                'manajemen-jadwal' => 'Manajemen Jadwal',
+                'assignment-jadwal' => 'Assignment Jadwal',
+                'koreksi-kehadiran' => 'Manajemen Koreksi Kehadiran',
+                'cuti-alasan-penting' => 'Manajemen Cuti Alasan Penting',
+                'leave' => 'Manajemen Leave',
+                'lembur' => 'Manajemen Lembur',
+                'laporan-kehadiran' => 'Laporan Kehadiran',
+                'perjalanan-dinas' => 'Perjalanan Dinas'
+            ],
+            'pemberitahuan' => [
+                'manajemen-pengumuman' => 'Manajemen Pengumuman'
+            ],
+            'payroll' => [
+                'manajemen-reimbursement' => 'Manajemen Reimbursement',
+                'manajemen-bonus' => 'Manajemen Bonus',
+                'manajemen-thr' => 'Manajemen THR',
+                'manajemen-kategori-bonus' => 'Manajemen Kategori Bonus',
+                'laporan-payroll' => 'Laporan Payroll'
+            ],
+            'inventory' => [
+                'master-jenis-inventori' => 'Master Jenis Inventori',
+                'manajemen-inventori' => 'Manajemen Inventori',
+                'manajemen-handover-inventori' => 'Manajemen Handover Inventori'
+            ],
+            'surat' => [
+                'manajemen-master-surat' => 'Manajemen Master Surat',
+                'manajemen-surat' => 'Manajemen Surat'
+            ],
+            'manpower' => [
+                'manajemen-tahapan-hire' => 'Manajemen Tahapan Hire',
+                'manajemen-manpower-planning' => 'Manajemen Manpower Planning',
+                'manajemen-pelatihan' => 'Manajemen Pelatihan'
+            ],
+            'pelanggaran' => [
+                'master-jenis-pelanggaran' => 'Master Jenis Pelanggaran',
+                'manajemen-pelanggaran' => 'Manajemen Pelanggaran'
+            ],
+            'task' => [
+                'manajemen-tugas' => 'Manajemen Tugas'
+            ],
+            'logbook' => [
+                'manajemen-indikator-kuantitas' => 'Manajemen Indikator Kuantitas',
+                'manajemen-logbook' => 'Manajemen Logbook',
+                'validasi-logbook' => 'Validasi Logbook',
+                'laporan-logbook-karyawan' => 'Laporan Logbook Karyawan'
+            ],
+            'penilaian-360' => [
+                'manajemen-core-competency' => 'Manajemen Core Competency',
+                'manajemen-role-competency' => 'Manajemen Role Competency',
+                'manajemen-kompetensi-teknis' => 'Manajemen Kompetensi Teknis',
+                'penilaian-360' => 'Penilaian 360°',
+                'assign-penilaian-360' => 'Assign Penilaian 360°',
+                'laporan-kinerja-karyawan' => 'Laporan Kinerja Karyawan'
+            ],
+            'pengaturan' => [
+                'manajemen-role' => 'Manajemen Role',
+                'setting-absen' => 'Setting Absen',
+                'setting-payroll' => 'Setting Payroll',
+                'setting-bpjs' => 'Setting BPJS',
+                'setting-indeks-penilaian' => 'Setting Indeks Penilaian',
+                'setting-fitur-rekan-kerja' => 'Setting Fitur Rekan Kerja'
+            ]
+        ];
 
-    return $moduleSubmoduleMap[$moduleSlug][$submoduleSlug] ?? ucfirst(str_replace('-', ' ', $submoduleSlug));
-}
+        return $moduleSubmoduleMap[$moduleSlug][$submoduleSlug] ?? ucfirst(str_replace('-', ' ', $submoduleSlug));
+    }
 
+    /**
+     * Dapatkan nama mobile feature dari module slug dan feature slug
+     */
     public function getMobileFeatureName($moduleSlug, $featureSlug)
     {
         $moduleFeatureMap = [
@@ -286,9 +318,14 @@ class SlugService
         return $moduleFeatureMap[$moduleSlug][$featureSlug] ?? ucfirst(str_replace('-', ' ', $featureSlug));
     }
 
+    // ============================ METHOD PRIVATE ============================
+
+    /**
+     * Generate slug otomatis dari nama
+     */
     private function generateSlug($name)
     {
-        // Remove 'Modul ' prefix and replace spaces with hyphens
+        // Hapus prefix 'Modul ' dan ganti spasi dengan hyphen
         $cleanedName = str_replace('Modul ', '', $name);
         return strtolower(str_replace(' ', '-', $cleanedName));
     }

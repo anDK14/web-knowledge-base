@@ -100,44 +100,43 @@ class SearchHandler {
         this.showResults();
     }
 
-    // public\js\search-handler.js - di method createResultItem()
-createResultItem(result) {
-    const moduleName = result.module_name.replace('Modul ', '');
-    
-    // Tentukan URL berdasarkan type
-    const baseUrl = result.type === 'mobile' ? '/mobile' : '/website';
-    const moduleSlug = result.type === 'mobile' ? result.module_slug : result.module_slug;
-    const featureSlug = result.type === 'mobile' ? result.feature_slug : result.submodule_slug;
+    createResultItem(result) {
+        const moduleName = result.module_name.replace('Modul ', '');
+        
+        // Tentukan URL berdasarkan type
+        const baseUrl = result.type === 'mobile' ? '/mobile' : '/website';
+        const moduleSlug = result.module_slug;
+        const featureSlug = result.type === 'mobile' ? result.feature_slug : result.feature_slug;
 
-    // Warna custom berdasarkan type
-    const websiteColor = '#045257';
-    const mobileColor = '#FC9E49';
-    
-    const badgeBgColor = result.type === 'mobile' ? mobileColor : websiteColor;
-    const badgeTextColor = '#FFFFFF'; // White text for better contrast
+        // Warna custom berdasarkan type
+        const websiteColor = '#045257';
+        const mobileColor = '#FC9E49';
+        
+        const badgeBgColor = result.type === 'mobile' ? mobileColor : websiteColor;
+        const badgeTextColor = '#FFFFFF'; // White text for better contrast
 
-    return `
-        <a href="${baseUrl}/${moduleSlug}/${featureSlug}" 
-           class="flex items-center gap-3 p-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 transition-colors group">
-            <div class="flex-1 min-w-0">
-                <div class="font-medium text-gray-900 text-sm group-hover:text-blue-600 transition-colors">
-                    ${result.name}
+        return `
+            <a href="${baseUrl}/${moduleSlug}/${featureSlug}" 
+               class="flex items-center gap-3 p-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 transition-colors group">
+                <div class="flex-1 min-w-0">
+                    <div class="font-medium text-gray-900 text-sm group-hover:text-blue-600 transition-colors">
+                        ${result.name}
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1">
+                        ${moduleName}
+                        <span class="px-1.5 py-0.5 text-xs rounded-full text-white font-medium" 
+                              style="background-color: ${badgeBgColor}">
+                            ${result.type === 'mobile' ? 'Mobile' : 'Website'}
+                        </span>
+                    </div>
                 </div>
-                <div class="text-xs text-gray-500 mt-1">
-                    ${moduleName}
-                    <span class="px-1.5 py-0.5 text-xs rounded-full text-white font-medium" 
-                          style="background-color: ${badgeBgColor}">
-                        ${result.type === 'mobile' ? 'Mobile' : 'Website'}
-                    </span>
-                </div>
-            </div>
-            <svg class="w-4 h-4 text-gray-400 flex-shrink-0 group-hover:text-blue-600 transition-colors" 
-                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-        </a>
-    `;
-}
+                <svg class="w-4 h-4 text-gray-400 flex-shrink-0 group-hover:text-blue-600 transition-colors" 
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        `;
+    }
 
     showLoading() {
         this.searchResults.innerHTML = `
@@ -233,4 +232,3 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
-// public/js/search-handler.js

@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Submodule extends Model
+class WebsiteFeature extends Model
 {
     use HasFactory;
 
@@ -22,22 +22,20 @@ class Submodule extends Model
     public $timestamps = false;
 
     /**
-     * Relasi ke tabel modules
+     * Relasi ke tabel WebsiteModule
      */
-    public function module()
+    public function websiteModule()
     {
-        return $this->belongsTo(Module::class, 'module_id');
+        return $this->belongsTo(WebsiteModule::class, 'module_id');
     }
 
     /**
-     * (Opsional) Static helper untuk pencarian submodule
-     * -> bisa dipanggil langsung dari controller atau service
+     * Static helper untuk pencarian WebsiteFeature
      */
     public static function searchByName($query)
     {
-        return self::with('module')
+        return self::with('websiteModule')
             ->where('name', 'LIKE', "%{$query}%")
             ->get();
     }
 }
-// app\Models\Submodule.php

@@ -19,7 +19,7 @@
                         </span>
                     </div>
                     <span class="bg-[#045257] text-white text-sm px-3 py-1 rounded-full">
-                        {{ $item['submodules_count'] }} Fitur
+                        {{ $item['features_count'] }} Fitur
                     </span>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#045257] transition-colors">
@@ -41,4 +41,3 @@
         <a href="{{ url('/') }}" class="text-[#045257] hover:underline">← Kembali ke Beranda</a>
     </div>
 @endsection
-<!-- resources\views\knowledge-base\website\index.blade.php -->

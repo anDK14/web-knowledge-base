@@ -4,90 +4,66 @@ namespace App\Http\Controllers;
 
 use App\Services\SearchService;
 use App\Services\SlugService;
-use App\Repositories\ModuleRepository;
-use App\Repositories\SubmoduleRepository;
+use App\Repositories\WebsiteModuleRepository;
+use App\Repositories\WebsiteFeatureRepository;
+use App\Repositories\MobileModuleRepository;
+use App\Repositories\MobileFeatureRepository;
 use App\Models\Faq;
+use App\Models\WebsiteFeatureContent;
+use App\Models\MobileFeatureContent;
 use Illuminate\Http\Request;
 
 class KnowledgeBaseController extends Controller
 {
     protected $searchService;
     protected $slugService;
-    protected $moduleRepo;
-    protected $submoduleRepo;
+    protected $websiteModuleRepo;
+    protected $websiteFeatureRepo;
+    protected $mobileModuleRepo;
+    protected $mobileFeatureRepo;
 
     public function __construct(
         SearchService $searchService,
         SlugService $slugService,
-        ModuleRepository $moduleRepo,
-        SubmoduleRepository $submoduleRepo
+        WebsiteModuleRepository $websiteModuleRepo,
+        WebsiteFeatureRepository $websiteFeatureRepo,
+        MobileModuleRepository $mobileModuleRepo,
+        MobileFeatureRepository $mobileFeatureRepo
     ) {
         $this->searchService = $searchService;
         $this->slugService = $slugService;
-        $this->moduleRepo = $moduleRepo;
-        $this->submoduleRepo = $submoduleRepo;
+        $this->websiteModuleRepo = $websiteModuleRepo;
+        $this->websiteFeatureRepo = $websiteFeatureRepo;
+        $this->mobileModuleRepo = $mobileModuleRepo;
+        $this->mobileFeatureRepo = $mobileFeatureRepo;
     }
 
+    /**
+     * Menampilkan halaman utama knowledge base
+     */
     public function index()
-{
-    // Get popular submodules (website) and mobile features
-    $popularSubmodules = $this->submoduleRepo->getPopularSubmodules(4);
-    $popularMobileFeatures = $this->submoduleRepo->getPopularMobileFeatures(4);
-    
-    // Process website submodules
-    $processedSubmodules = $popularSubmodules->map(function($submodule) {
-        return [
-            'type' => 'website',
-            'submodule' => $submodule,
-            'module' => $submodule->module,
-            'module_slug' => $this->slugService->getModuleSlug($submodule->module->name),
-            'submodule_slug' => $this->slugService->getSubmoduleSlug($submodule->name),
-            'view_count' => $submodule->view_count,
-            'display_name' => $submodule->name,
-            'description' => $submodule->description ?? 'Learn more about this feature'
-        ];
-    });
-    
-    // Process mobile features
-    $processedMobileFeatures = $popularMobileFeatures->map(function($feature) {
-        $module = $this->moduleRepo->getMobileModuleById($feature->mobile_module_id);
-        return [
-            'type' => 'mobile',
-            'feature' => $feature,
-            'module' => $module,
-            'module_slug' => $this->slugService->getMobileModuleSlug($module->name),
-            'feature_slug' => $this->slugService->getMobileFeatureSlug($feature->name),
-            'view_count' => $feature->view_count,
-            'display_name' => $feature->name,
-            'description' => $feature->description ?? 'Learn more about this mobile feature'
-        ];
-    });
-    
-    // Merge and sort by view_count
-    $allItems = $processedSubmodules->merge($processedMobileFeatures)
-        ->sortByDesc('view_count')
-        ->take(6);
-    
-    // Fallback jika tidak ada data populer
-    if ($allItems->isEmpty()) {
-        $fallbackSubmodules = $this->submoduleRepo->getRandomSubmodules(4);
-        $fallbackMobileFeatures = $this->submoduleRepo->getRandomMobileFeatures(4);
+    {
+        // Ambil WebsiteFeature populer dan MobileFeature populer
+        $popularWebsiteFeatures = $this->websiteFeatureRepo->getPopularFeatures(6);
+        $popularMobileFeatures = $this->mobileFeatureRepo->getPopularFeatures(6);
         
-        $processedFallbackSubmodules = $fallbackSubmodules->map(function($submodule) {
+        // Proses WebsiteFeature
+        $processedWebsiteFeatures = $popularWebsiteFeatures->map(function($feature) {
             return [
                 'type' => 'website',
-                'submodule' => $submodule,
-                'module' => $submodule->module,
-                'module_slug' => $this->slugService->getModuleSlug($submodule->module->name),
-                'submodule_slug' => $this->slugService->getSubmoduleSlug($submodule->name),
-                'view_count' => $submodule->view_count,
-                'display_name' => $submodule->name,
-                'description' => $submodule->description ?? 'Learn more about this feature'
+                'feature' => $feature,
+                'module' => $feature->websiteModule,
+                'module_slug' => $this->slugService->getModuleSlug($feature->websiteModule->name),
+                'feature_slug' => $this->slugService->getSubmoduleSlug($feature->name),
+                'view_count' => $feature->view_count,
+                'display_name' => $feature->name,
+                'description' => $feature->description ?? 'Pelajari lebih lanjut tentang fitur ini'
             ];
         });
         
-        $processedFallbackMobile = $fallbackMobileFeatures->map(function($feature) {
-            $module = $this->moduleRepo->getMobileModuleById($feature->mobile_module_id);
+        // Proses MobileFeature
+        $processedMobileFeatures = $popularMobileFeatures->map(function($feature) {
+            $module = $this->mobileModuleRepo->getModuleById($feature->mobile_module_id);
             return [
                 'type' => 'mobile',
                 'feature' => $feature,
@@ -96,143 +72,277 @@ class KnowledgeBaseController extends Controller
                 'feature_slug' => $this->slugService->getMobileFeatureSlug($feature->name),
                 'view_count' => $feature->view_count,
                 'display_name' => $feature->name,
-                'description' => $feature->description ?? 'Learn more about this mobile feature'
+                'description' => $feature->description ?? 'Pelajari lebih lanjut tentang fitur mobile ini'
             ];
         });
         
-        $allItems = $processedFallbackSubmodules->merge($processedFallbackMobile)
-            ->shuffle()
+        // Gabungkan dan urutkan berdasarkan view_count
+        $allItems = $processedWebsiteFeatures->merge($processedMobileFeatures)
+            ->sortByDesc('view_count')
             ->take(6);
+        
+        // Fallback jika tidak ada data populer
+        if ($allItems->isEmpty()) {
+            $fallbackWebsiteFeatures = $this->websiteFeatureRepo->getRandomFeatures(4);
+            $fallbackMobileFeatures = $this->mobileFeatureRepo->getRandomFeatures(4);
+            
+            $processedFallbackWebsite = $fallbackWebsiteFeatures->map(function($feature) {
+                return [
+                    'type' => 'website',
+                    'feature' => $feature,
+                    'module' => $feature->websiteModule,
+                    'module_slug' => $this->slugService->getModuleSlug($feature->websiteModule->name),
+                    'feature_slug' => $this->slugService->getSubmoduleSlug($feature->name),
+                    'view_count' => $feature->view_count,
+                    'display_name' => $feature->name,
+                    'description' => $feature->description ?? 'Pelajari lebih lanjut tentang fitur ini'
+                ];
+            });
+            
+            $processedFallbackMobile = $fallbackMobileFeatures->map(function($feature) {
+                $module = $this->mobileModuleRepo->getModuleById($feature->mobile_module_id);
+                return [
+                    'type' => 'mobile',
+                    'feature' => $feature,
+                    'module' => $module,
+                    'module_slug' => $this->slugService->getMobileModuleSlug($module->name),
+                    'feature_slug' => $this->slugService->getMobileFeatureSlug($feature->name),
+                    'view_count' => $feature->view_count,
+                    'display_name' => $feature->name,
+                    'description' => $feature->description ?? 'Pelajari lebih lanjut tentang fitur mobile ini'
+                ];
+            });
+            
+            $allItems = $processedFallbackWebsite->merge($processedFallbackMobile)
+                ->shuffle()
+                ->take(6);
+        }
+
+        // AMBIL FAQ BERDASARKAN VIEW_COUNT - PERUBAHAN UTAMA DI SINI
+        $faqs = Faq::getPopularFaqs(6);
+
+        return view('knowledge-base.index', compact('allItems', 'faqs'));
     }
 
-    $faqs = \App\Models\Faq::getRandomFaqs(10);
+    /**
+     * Menampilkan halaman FAQ lengkap
+     */
+    public function faqIndex(Request $request)
+    {
+        $search = $request->input('search');
+        
+        // Query dasar FAQ dengan relasi
+        $faqsQuery = Faq::with(['websiteFeature', 'mobileFeature']);
+        
+        // Jika ada pencarian
+        if ($search) {
+            $faqsQuery->where(function($query) use ($search) {
+                $query->where('question', 'LIKE', "%{$search}%")
+                      ->orWhere('answer', 'LIKE', "%{$search}%")
+                      ->orWhereHas('websiteFeature', function($q) use ($search) {
+                          $q->where('name', 'LIKE', "%{$search}%");
+                      })
+                      ->orWhereHas('mobileFeature', function($q) use ($search) {
+                          $q->where('name', 'LIKE', "%{$search}%");
+                      });
+            });
+        }
+        
+        $faqs = $faqsQuery->get();
+        
+        // Group FAQ berdasarkan type dan feature menggunakan method dari model
+        $groupedFaqs = [
+            'website' => [],
+            'mobile' => []
+        ];
 
-    return view('knowledge-base.index', compact('allItems', 'faqs'));
-}
+        foreach ($faqs as $faq) {
+            if ($faq->type === 'website' && $faq->websiteFeature) {
+                $featureName = $faq->websiteFeature->name;
+                if (!isset($groupedFaqs['website'][$featureName])) {
+                    $groupedFaqs['website'][$featureName] = [];
+                }
+                $groupedFaqs['website'][$featureName][] = $faq;
+            } elseif ($faq->type === 'mobile' && $faq->mobileFeature) {
+                $featureName = $faq->mobileFeature->name;
+                if (!isset($groupedFaqs['mobile'][$featureName])) {
+                    $groupedFaqs['mobile'][$featureName] = [];
+                }
+                $groupedFaqs['mobile'][$featureName][] = $faq;
+            }
+        }
 
+        // Hitung total FAQ untuk masing-masing tab
+        $websiteFaqCount = collect($groupedFaqs['website'])->flatten(1)->count();
+        $mobileFaqCount = collect($groupedFaqs['mobile'])->flatten(1)->count();
+        $allFaqCount = $faqs->count();
+
+        return view('knowledge-base.faq.index', compact(
+            'faqs', 
+            'groupedFaqs', 
+            'search',
+            'websiteFaqCount',
+            'mobileFaqCount',
+            'allFaqCount'
+        ));
+    }
+
+    /**
+     * Menampilkan halaman indeks website
+     */
     public function websiteIndex()
     {
-        $modules = $this->moduleRepo->getAllModulesWithSubmodulesCount();
+        $modules = $this->websiteModuleRepo->getAllModulesWithFeaturesCount();
         
-        // Process modules dengan data yang lengkap dan konsisten
+        // Proses modules dengan data lengkap dan konsisten
         $processedModules = $modules->map(function($module) {
             return [
                 'module' => $module,
                 'slug' => $this->slugService->getModuleSlug($module->name),
                 'display_name' => str_replace('Modul ', '', $module->name),
-                'submodules_count' => $module->submodules_count
+                'features_count' => $module->website_features_count
             ];
         });
 
         return view('knowledge-base.website.index', compact('processedModules'));
     }
 
+    /**
+     * Menampilkan halaman indeks mobile
+     */
     public function mobileIndex()
     {
-        $mobileModules = $this->moduleRepo->getAllMobileModulesWithFeaturesCount();
+        $mobileModules = $this->mobileModuleRepo->getAllModulesWithFeaturesCount();
         
-        // Process modules dengan data yang lengkap dan konsisten
+        // Proses modules dengan data lengkap dan konsisten
         $processedModules = $mobileModules->map(function($module) {
             return [
                 'module' => $module,
                 'slug' => $this->slugService->getMobileModuleSlug($module->name),
-                'display_name' => $module->name, // Tidak perlu replace 'Modul ' karena nama mobile sudah clean
-                'features_count' => $module->features_count
+                'display_name' => $module->name,
+                'features_count' => $module->mobile_features_count
             ];
         });
 
         return view('knowledge-base.mobile.index', compact('processedModules'));
     }
 
+    /**
+     * Fungsi pencarian
+     */
     public function search(Request $request)
-{
-    $query = $request->input('q');
-    $results = $this->searchService->searchAll($query);
-    return response()->json($results);
-}
-
-
-    public function moduleDetail($moduleSlug)
     {
-        $module = $this->moduleRepo->getModuleBySlug($moduleSlug);
+        $query = $request->input('q');
+        $results = $this->searchService->searchAll($query);
+        return response()->json($results);
+    }
+
+    /**
+     * Menampilkan detail module website
+     */
+    public function websiteModuleDetail($moduleSlug)
+    {
+        $module = $this->websiteModuleRepo->getModuleBySlug($moduleSlug);
         
         if (!$module) {
-            abort(404, 'Module not found');
+            abort(404, 'Module tidak ditemukan');
         }
 
-        $submodules = $this->submoduleRepo->getSubmodulesByModule($module->id);
+        $features = $this->websiteFeatureRepo->getFeaturesByModule($module->id);
         
-        // Process submodules untuk view yang konsisten
-        $processedSubmodules = $submodules->map(function($submodule) use ($moduleSlug) {
+        // Proses features untuk view yang konsisten
+        $processedFeatures = $features->map(function($feature) use ($moduleSlug) {
             return [
-                'submodule' => $submodule,
-                'slug' => $this->slugService->getSubmoduleSlug($submodule->name)
+                'feature' => $feature,
+                'slug' => $this->slugService->getSubmoduleSlug($feature->name)
             ];
         });
 
         return view('knowledge-base.website.module-detail', [
             'module' => $module,
-            'processedSubmodules' => $processedSubmodules,
+            'processedFeatures' => $processedFeatures,
             'moduleSlug' => $moduleSlug
         ]);
     }
 
-    public function submoduleDetail($moduleSlug, $submoduleSlug)
-{
-    $module = $this->moduleRepo->getModuleBySlug($moduleSlug);
-    
-    if (!$module) {
-        abort(404, 'Module not found');
-    }
-
-    $submodule = $this->submoduleRepo->getSubmoduleBySlug($module->id, $submoduleSlug);
-    
-    if (!$submodule) {
-        abort(404, 'Submodule not found');
-    }
-
-    // Increment view count
-    $this->submoduleRepo->incrementViewCount($submodule->id);
-
-    // Get all submodules for navigation
-    $allSubmodules = $this->submoduleRepo->getSubmodulesByModule($module->id);
-    $processedSubmodules = $allSubmodules->map(function($sub) {
-        return [
-            'id' => $sub->id,
-            'name' => $sub->name,
-            'slug' => $this->slugService->getSubmoduleSlug($sub->name)
-        ];
-    });
-
-    // Find current index for navigation
-    $currentIndex = $processedSubmodules->search(function($item) use ($submodule) {
-        return $item['id'] === $submodule->id;
-    });
-
-    // Get previous and next submodules
-    $previousSubmodule = $currentIndex > 0 ? $processedSubmodules[$currentIndex - 1] : null;
-    $nextSubmodule = $currentIndex < $processedSubmodules->count() - 1 ? $processedSubmodules[$currentIndex + 1] : null;
-
-    $viewPath = "knowledge-base.website.{$moduleSlug}.{$submoduleSlug}";
-
-    if (!view()->exists($viewPath)) {
-        abort(404, 'View not found');
-    }
-
-    return view($viewPath, compact('module', 'submodule', 'moduleSlug', 'previousSubmodule', 'nextSubmodule'));
-}
-
-    public function mobileModuleDetail($moduleSlug)
+    /**
+     * Menampilkan detail WebsiteFeature
+     */
+    public function websiteFeatureDetail($moduleSlug, $featureSlug)
     {
-        $module = $this->moduleRepo->getMobileModuleBySlug($moduleSlug);
+        $module = $this->websiteModuleRepo->getModuleBySlug($moduleSlug);
         
         if (!$module) {
-            abort(404, 'Mobile module not found');
+            abort(404, 'Module tidak ditemukan');
         }
 
-        $features = $this->submoduleRepo->getFeaturesByMobileModule($module->id);
+        $feature = $this->websiteFeatureRepo->getFeatureBySlug($module->id, $featureSlug);
         
-        // Process features untuk view yang konsisten
+        if (!$feature) {
+            abort(404, 'Fitur tidak ditemukan');
+        }
+
+        // Increment view count
+        $this->websiteFeatureRepo->incrementViewCount($feature->id);
+
+        // Ambil konten dari database
+        $fiturUtama = WebsiteFeatureContent::getFiturUtama($feature->id);
+        $panduanLangkah = WebsiteFeatureContent::getPanduanLangkah($feature->id);
+        $contohTampilan = WebsiteFeatureContent::getContohTampilan($feature->id);
+        $tipBox = WebsiteFeatureContent::getTipBox($feature->id);
+
+        // Get all features untuk navigation
+        $allFeatures = $this->websiteFeatureRepo->getFeaturesByModule($module->id);
+        $processedFeatures = $allFeatures->map(function($feat) {
+            return [
+                'id' => $feat->id,
+                'name' => $feat->name,
+                'slug' => $this->slugService->getSubmoduleSlug($feat->name)
+            ];
+        });
+
+        // Find current index untuk navigation
+        $currentIndex = $processedFeatures->search(function($item) use ($feature) {
+            return $item['id'] === $feature->id;
+        });
+
+        // Get previous and next features
+        $previousFeature = $currentIndex > 0 ? $processedFeatures[$currentIndex - 1] : null;
+        $nextFeature = $currentIndex < $processedFeatures->count() - 1 ? $processedFeatures[$currentIndex + 1] : null;
+
+        $viewPath = "knowledge-base.website.{$moduleSlug}.{$featureSlug}";
+
+        if (!view()->exists($viewPath)) {
+            abort(404, 'View tidak ditemukan');
+        }
+
+        return view($viewPath, compact(
+            'module', 
+            'feature', 
+            'moduleSlug', 
+            'previousFeature', 
+            'nextFeature',
+            'fiturUtama',
+            'panduanLangkah', 
+            'contohTampilan',
+            'tipBox'
+        ));
+    }
+
+    /**
+     * Menampilkan detail module mobile
+     */
+    public function mobileModuleDetail($moduleSlug)
+    {
+        $module = $this->mobileModuleRepo->getModuleBySlug($moduleSlug);
+        
+        if (!$module) {
+            abort(404, 'Module mobile tidak ditemukan');
+        }
+
+        $features = $this->mobileFeatureRepo->getFeaturesByModule($module->id);
+        
+        // Proses features untuk view yang konsisten
         $processedFeatures = $features->map(function($feature) use ($moduleSlug) {
             return [
                 'feature' => $feature,
@@ -247,49 +357,66 @@ class KnowledgeBaseController extends Controller
         ]);
     }
 
+    /**
+     * Menampilkan detail MobileFeature
+     */
     public function mobileFeatureDetail($moduleSlug, $featureSlug)
-{
-    $module = $this->moduleRepo->getMobileModuleBySlug($moduleSlug);
-    
-    if (!$module) {
-        abort(404, 'Mobile module not found');
+    {
+        $module = $this->mobileModuleRepo->getModuleBySlug($moduleSlug);
+        
+        if (!$module) {
+            abort(404, 'Module mobile tidak ditemukan');
+        }
+
+        $feature = $this->mobileFeatureRepo->getFeatureBySlug($module->id, $featureSlug);
+        
+        if (!$feature) {
+            abort(404, 'Fitur mobile tidak ditemukan');
+        }
+
+        // Tingkatkan view count
+        $this->mobileFeatureRepo->incrementViewCount($feature->id);
+
+        $fiturUtama = MobileFeatureContent::getFiturUtama($feature->id);
+        $panduanLangkah = MobileFeatureContent::getPanduanLangkah($feature->id);
+        $contohTampilan = MobileFeatureContent::getContohTampilan($feature->id);
+        $tipBox = MobileFeatureContent::getTipBox($feature->id);
+
+        // Ambil semua features untuk navigasi
+        $allFeatures = $this->mobileFeatureRepo->getFeaturesByModule($module->id);
+        $processedFeatures = $allFeatures->map(function($feat) {
+            return [
+                'id' => $feat->id,
+                'name' => $feat->name,
+                'slug' => $this->slugService->getMobileFeatureSlug($feat->name)
+            ];
+        });
+
+        // Cari index saat ini untuk navigasi
+        $currentIndex = $processedFeatures->search(function($item) use ($feature) {
+            return $item['id'] === $feature->id;
+        });
+
+        // Ambil feature sebelumnya dan berikutnya
+        $previousFeature = $currentIndex > 0 ? $processedFeatures[$currentIndex - 1] : null;
+        $nextFeature = $currentIndex < $processedFeatures->count() - 1 ? $processedFeatures[$currentIndex + 1] : null;
+
+        $viewPath = "knowledge-base.mobile.{$moduleSlug}.{$featureSlug}";
+
+        if (!view()->exists($viewPath)) {
+            abort(404, 'View fitur mobile tidak ditemukan');
+        }
+
+        return view($viewPath, compact(
+            'module', 
+            'feature', 
+            'moduleSlug', 
+            'previousFeature', 
+            'nextFeature',
+            'fiturUtama',
+            'panduanLangkah',
+            'contohTampilan',
+            'tipBox'
+        ));
     }
-
-    $feature = $this->submoduleRepo->getFeatureBySlug($module->id, $featureSlug);
-    
-    if (!$feature) {
-        abort(404, 'Mobile feature not found');
-    }
-
-    // Increment view count
-    $this->submoduleRepo->incrementMobileFeatureViewCount($feature->id);
-
-    // Get all features for navigation
-    $allFeatures = $this->submoduleRepo->getFeaturesByMobileModule($module->id);
-    $processedFeatures = $allFeatures->map(function($feat) {
-        return [
-            'id' => $feat->id,
-            'name' => $feat->name,
-            'slug' => $this->slugService->getMobileFeatureSlug($feat->name)
-        ];
-    });
-
-    // Find current index for navigation
-    $currentIndex = $processedFeatures->search(function($item) use ($feature) {
-        return $item['id'] === $feature->id;
-    });
-
-    // Get previous and next features
-    $previousFeature = $currentIndex > 0 ? $processedFeatures[$currentIndex - 1] : null;
-    $nextFeature = $currentIndex < $processedFeatures->count() - 1 ? $processedFeatures[$currentIndex + 1] : null;
-
-    $viewPath = "knowledge-base.mobile.{$moduleSlug}.{$featureSlug}";
-
-    if (!view()->exists($viewPath)) {
-        abort(404, 'Mobile feature view not found');
-    }
-
-    return view($viewPath, compact('module', 'feature', 'moduleSlug', 'previousFeature', 'nextFeature'));
 }
-}
-// app\Http\Controllers\KnowledgeBaseController.php

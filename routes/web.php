@@ -16,6 +16,12 @@ Route::get('/knowledge-base/search', [KnowledgeBaseController::class, 'search'])
     ->name('kb.search');
 
 // -----------------------------------------------------------------------------
+// Route untuk FAQ Lengkap
+// -----------------------------------------------------------------------------
+Route::get('/faq', [KnowledgeBaseController::class, 'faqIndex'])
+    ->name('knowledge-base.faq.index');
+
+// -----------------------------------------------------------------------------
 // Route untuk Tampilan Mobile
 // -----------------------------------------------------------------------------
 Route::get('/mobile', [KnowledgeBaseController::class, 'mobileIndex'])
@@ -30,18 +36,18 @@ Route::prefix('website')->group(function () {
     Route::get('/', [KnowledgeBaseController::class, 'websiteIndex'])
         ->name('kb.website.index');
 
-    // Halaman detail modul (dinamis)
-    Route::get('/{moduleSlug}', [KnowledgeBaseController::class, 'moduleDetail'])
+    // Halaman detail modul website (dinamis)
+    Route::get('/{moduleSlug}', [KnowledgeBaseController::class, 'websiteModuleDetail'])
         ->where('moduleSlug', '[A-Za-z0-9\-]+')
-        ->name('kb.module.detail');
+        ->name('kb.website.module.detail');
 
-    // Halaman detail submodul (dinamis)
-    Route::get('/{moduleSlug}/{submoduleSlug}', [KnowledgeBaseController::class, 'submoduleDetail'])
+    // Halaman detail fitur website (dinamis)
+    Route::get('/{moduleSlug}/{featureSlug}', [KnowledgeBaseController::class, 'websiteFeatureDetail'])
         ->where([
             'moduleSlug'    => '[A-Za-z0-9\-]+',
-            'submoduleSlug' => '[A-Za-z0-9\-]+',
+            'featureSlug' => '[A-Za-z0-9\-]+',
         ])
-        ->name('kb.submodule.detail');
+        ->name('kb.website.feature.detail');
 });
 
 // -----------------------------------------------------------------------------
@@ -61,4 +67,3 @@ Route::prefix('mobile')->group(function () {
         ])
         ->name('kb.mobile.feature.detail');
 });
-// routes\web.php

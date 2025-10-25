@@ -8,13 +8,13 @@
                 <p class="text-gray-600">{{ $module->description }}</p>
             </div>
             <span class="bg-[#045257] text-white text-sm px-3 py-1 rounded-full">
-                {{ $processedSubmodules->count() }} Fitur
+                {{ $processedFeatures->count() }} Fitur
             </span>
         </div>
     </section>
 
     <div class="grid md:grid-cols-2 gap-6">
-        @foreach($processedSubmodules as $item)
+        @foreach($processedFeatures as $item)
             <a href="{{ url("/website/{$moduleSlug}/{$item['slug']}") }}" 
                class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-[#045257] group">
                 <div class="flex justify-between items-start mb-3">
@@ -28,16 +28,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                         </svg>
-                        {{ $item['submodule']->view_count }}
+                        {{ $item['feature']->view_count }}
                     </span>
                 </div>
                 
                 <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#045257] transition-colors">
-                    {{ $item['submodule']->name }}
+                    {{ $item['feature']->name }}
                 </h3>
                 
                 <p class="text-sm text-gray-600 mt-2 leading-relaxed">
-                    {{ Str::limit($item['submodule']->description, 100) }}
+                    {{ Str::limit($item['feature']->description, 100) }}
                 </p>
                 
                 <div class="mt-4 flex items-center text-[#045257] text-sm font-medium">
@@ -50,9 +50,9 @@
             </a>
         @endforeach
 
-        @if($processedSubmodules->isEmpty())
+        @if($processedFeatures->isEmpty())
             <div class="col-span-2 text-center py-8">
-                <p class="text-gray-500 text-lg">Belum ada submodule untuk modul ini.</p>
+                <p class="text-gray-500 text-lg">Belum ada fitur untuk modul ini.</p>
             </div>
         @endif
     </div>
@@ -61,4 +61,3 @@
         <a href="{{ url('/website') }}" class="text-[#045257] hover:underline">← Kembali ke Daftar Modul</a>
     </div>
 @endsection
-<!-- resources\views\knowledge-base\website\module-detail.blade.php -->
