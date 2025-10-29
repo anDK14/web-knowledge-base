@@ -1,23 +1,23 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="mb-8">
-        <div class="flex justify-between items-start mb-6">
-            <div>
-                <h1 class="text-3xl font-bold mb-2">{{ $module->name }}</h1>
-                <p class="text-gray-600">{{ $module->description }}</p>
+    <section class="mb-6 md:mb-8 px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4 md:mb-6">
+            <div class="flex-1">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 md:mb-3">{{ $module->name }}</h1>
+                <p class="text-gray-600 text-sm sm:text-base">{{ $module->description }}</p>
             </div>
-            <span class="bg-[#045257] text-white text-sm px-3 py-1 rounded-full">
+            <span class="bg-[#045257] text-white text-xs sm:text-sm px-3 py-2 rounded-full self-start sm:self-auto">
                 {{ $processedFeatures->count() }} Fitur
             </span>
         </div>
     </section>
 
-    <div class="grid md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 px-4 sm:px-6">
         @foreach($processedFeatures as $item)
             <a href="{{ url("/website/{$moduleSlug}/{$item['slug']}") }}" 
-               class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-[#045257] group">
-                <div class="flex justify-between items-start mb-3">
+               class="bg-white p-4 sm:p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-[#045257] group h-full flex flex-col">
+                <div class="flex justify-between items-start mb-3 sm:mb-4">
                     <div>
                         <span class="inline-block bg-[#045257]/0 text-[#045257] font-bold text-xs px-2 py-1 rounded-lg border border-[#045257]/20">
                             Website Admin
@@ -32,17 +32,17 @@
                     </span>
                 </div>
                 
-                <h3 class="text-lg font-bold text-gray-800 group-hover:text-[#045257] transition-colors">
+                <h3 class="text-base sm:text-lg font-bold text-gray-800 group-hover:text-[#045257] transition-colors mb-2 sm:mb-3 flex-grow">
                     {{ $item['feature']->name }}
                 </h3>
                 
-                <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 sm:mb-6 flex-grow">
                     {{ Str::limit($item['feature']->description, 100) }}
                 </p>
                 
-                <div class="mt-4 flex items-center text-[#045257] text-sm font-medium">
+                <div class="flex items-center text-[#045257] text-xs sm:text-sm font-medium mt-auto">
                     <span>Buka panduan</span>
-                    <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" 
+                    <svg class="w-3 h-3 sm:w-4 sm:h-4 ml-1 transform group-hover:translate-x-1 transition-transform" 
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
@@ -51,13 +51,18 @@
         @endforeach
 
         @if($processedFeatures->isEmpty())
-            <div class="col-span-2 text-center py-8">
-                <p class="text-gray-500 text-lg">Belum ada fitur untuk modul ini.</p>
+            <div class="col-span-1 lg:col-span-2 text-center py-8 sm:py-12">
+                <p class="text-gray-500 text-base sm:text-lg">Belum ada fitur untuk modul ini.</p>
             </div>
         @endif
     </div>
 
-    <div class="mt-10">
-        <a href="{{ url('/website') }}" class="text-[#045257] hover:underline">← Kembali ke Daftar Modul</a>
+    <div class="mt-8 md:mt-10 px-4 sm:px-6">
+        <a href="{{ url('/website') }}" class="inline-flex items-center text-[#045257] hover:text-[#034148] hover:underline text-sm sm:text-base transition-colors">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Kembali ke Daftar Modul
+        </a>
     </div>
 @endsection

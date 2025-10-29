@@ -57,7 +57,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                     </svg>
                                 </div>
-                                <div>
+                                <div class="text-left">
                                     <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Website Admin</h3>
                                     <p class="text-[#045257] font-semibold text-xs sm:text-sm">HR Management System</p>
                                 </div>
@@ -101,8 +101,8 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                                     </svg>
                                 </div>
-                                <div>
-                                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Mobile App</h3>
+                                <div class="text-left">
+                                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Mobile Karyawan</h3>
                                     <p class="text-[#FC9E49] font-semibold text-xs sm:text-sm">Employee Self-Service</p>
                                 </div>
                             </div>
@@ -257,53 +257,53 @@
             </span>
         </div>
 
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-center">Sumber Informasi dan Panduan Lengkap Pengelolaan Sistem</h2>
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-center">Sumber Informasi dan Panduan<br class="hidden sm:inline"> Lengkap Pengelolaan Sistem</h2>
         <p class="text-gray-600 max-w-2xl mx-auto text-center mb-8 md:mb-12 text-sm sm:text-base">
             Optimalkan kinerja dan efisiensi operasional HR Anda bersama KelolaHR by Vascomm. Pelajari berbagai modul dan fitur yang tersedia melalui panduan terstruktur dan mudah diikuti, sehingga tim Anda dapat bekerja lebih efektif dari hari ke hari.
         </p>
         
         <div class="bg-white rounded-xl shadow mb-6 md:mb-8">
-    @forelse($faqs as $index => $faq)
-        <div class="faq-item {{ $index < $faqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
-            <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex justify-between items-center hover:bg-gray-50 transition">
-                <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
-                    {{ $faq->question }}
-                </span>
-                <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" 
-                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-            <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
-                <p class="text-gray-700 text-base md:text-lg leading-relaxed">
-                    {{ $faq->answer }}
-                    @if($faq->hasRelatedPage())
-                    <a href="{{ $faq->getRelatedPageUrl() }}" 
-                       class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
-                        Halaman yang terkait
-                    </a>
-                    @endif
-                </p>
-                
-                {{-- Info tambahan untuk All FAQ --}}
-@if($faq->relatedFeature)
-<div class="mt-4 pt-4 border-t border-gray-200">
-    <small class="text-gray-600 text-sm md:text-base">
-        <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
-        <span class="inline-block ml-2 px-2 py-1 rounded-full text-xs font-medium {{ $faq->type === 'website' ? 'bg-[#045257]/10 text-[#045257] border border-[#045257]/20' : 'bg-[#FC9E49]/10 text-[#FC9E49] border border-[#FC9E49]/20' }}">
-            {{ $faq->type === 'website' ? 'Website' : 'Mobile' }}
-        </span>
-    </small>
-</div>
-@endif
-            </div>
+            @forelse($faqs as $index => $faq)
+                <div class="faq-item {{ $index < $faqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
+                    <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex justify-between items-center hover:bg-gray-50 transition">
+                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
+                            {{ $faq->question }}
+                        </span>
+                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" 
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
+                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                            {{ $faq->answer }}
+                            @if($faq->hasRelatedPage())
+                                <a href="{{ $faq->getRelatedPageUrl() }}" 
+                                   class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
+                                    Halaman yang terkait
+                                </a>
+                            @endif
+                        </p>
+                        
+                        {{-- Info tambahan untuk All FAQ --}}
+                        @if($faq->relatedFeature)
+                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                <small class="text-gray-600 text-sm md:text-base">
+                                    <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
+                                    <span class="inline-block ml-2 px-2 py-1 rounded-full text-xs font-medium {{ $faq->type === 'website' ? 'bg-[#045257]/10 text-[#045257] border border-[#045257]/20' : 'bg-[#FC9E49]/10 text-[#FC9E49] border border-[#FC9E49]/20' }}">
+                                        {{ $faq->type === 'website' ? 'Website' : 'Mobile' }}
+                                    </span>
+                                </small>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="p-6 text-center text-gray-500 text-sm sm:text-base">
+                    Tidak ada FAQ tersedia saat ini.
+                </div>
+            @endforelse
         </div>
-    @empty
-        <div class="p-6 text-center text-gray-500 text-sm sm:text-base">
-            Tidak ada FAQ tersedia saat ini.
-        </div>
-    @endforelse
-</div>
 
         {{-- Button untuk halaman FAQ lengkap --}}
         <div class="text-center">
