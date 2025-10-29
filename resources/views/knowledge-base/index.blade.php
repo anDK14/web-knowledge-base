@@ -289,7 +289,7 @@
 @if($faq->relatedFeature)
 <div class="mt-4 pt-4 border-t border-gray-200">
     <small class="text-gray-600 text-sm md:text-base">
-        Terkait: <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
+        <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
         <span class="inline-block ml-2 px-2 py-1 rounded-full text-xs font-medium {{ $faq->type === 'website' ? 'bg-[#045257]/10 text-[#045257] border border-[#045257]/20' : 'bg-[#FC9E49]/10 text-[#FC9E49] border border-[#FC9E49]/20' }}">
             {{ $faq->type === 'website' ? 'Website' : 'Mobile' }}
         </span>

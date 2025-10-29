@@ -12,7 +12,6 @@
                     Frequently Asked Questions
                 </h1>
 
-                
                 <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto mb-6 md:mb-8 leading-relaxed">
                     Temukan jawaban untuk pertanyaan-pertanyaan umum seputar penggunaan 
                     <span class="font-semibold text-[#045257]">KelolaHR Website</span> dan 
@@ -133,129 +132,196 @@
             @if($faqs->count() > 0)
                 <!-- Tab Content -->
                 <div class="tab-content">
-                    
                     <!-- Website FAQ Section -->
                     @if($websiteFaqCount > 0)
                     <div class="tab-pane active" id="website-tab">
-                        @foreach($groupedFaqs['website'] as $featureName => $featureFaqs)
-                        <div class="mb-6 md:mb-8">
-                            <h3 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-800 bg-[#045257]/10 py-3 px-4 md:px-6 rounded-lg">
-                                {{ $featureName }}
-                            </h3>
-                            
-                            <div class="bg-white rounded-xl shadow-lg md:shadow-lg mb-6 md:mb-8 border border-gray-100">
-                                @foreach($featureFaqs as $index => $faq)
-                                <div class="faq-item {{ $index < count($featureFaqs) - 1 ? 'border-b border-gray-200' : '' }}">
-                                    <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex justify-between items-center hover:bg-gray-50 transition">
+                        <div class="bg-white rounded-xl shadow-lg md:shadow-lg border border-gray-100">
+                            @php
+                                $allWebsiteFaqs = collect();
+                                foreach($groupedFaqs['website'] as $featureFaqs) {
+                                    $allWebsiteFaqs = $allWebsiteFaqs->merge($featureFaqs);
+                                }
+                            @endphp
+                            @foreach($allWebsiteFaqs as $index => $faq)
+                            <div class="faq-item {{ $index < $allWebsiteFaqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
+                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-start hover:bg-gray-50 transition">
+                                    <!-- Logo Q -->
+                                    <div class="flex-shrink-0 mr-4 mt-1">
+                                        <div class="w-10 h-10 bg-[#045257] text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                            Q
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 flex justify-between items-start">
                                         <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
                                             {{ $faq->question }}
                                         </span>
-                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" 
+                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0 mt-1" 
                                              fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                         </svg>
-                                    </button>
-                                    <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
-                                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
-                                            {{ $faq->answer }}
-                                            @if($faq->hasRelatedPage())
-                                            <a href="{{ $faq->getRelatedPageUrl() }}" 
-                                               class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
-                                                Halaman yang terkait
-                                            </a>
-                                            @endif
-                                        </p>
+                                    </div>
+                                </button>
+                                <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
+                                    <div class="flex items-start">
+                                        <!-- Logo A -->
+                                        <div class="flex-shrink-0 mr-4 mt-1">
+                                            <div class="w-10 h-10 bg-[#045257] text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                                A
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                                                {{ $faq->answer }}
+                                                @if($faq->hasRelatedPage())
+                                                <a href="{{ $faq->getRelatedPageUrl() }}" 
+                                                   class="text-[#045257] hover:text-[#FC9E49] border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
+                                                    Halaman yang terkait
+                                                </a>
+                                                @endif
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
-                                @endforeach
                             </div>
+                            @endforeach
                         </div>
-                        @endforeach
                     </div>
                     @endif
 
                     <!-- Mobile FAQ Section -->
                     @if($mobileFaqCount > 0)
                     <div class="tab-pane hidden" id="mobile-tab">
-                        @foreach($groupedFaqs['mobile'] as $featureName => $featureFaqs)
-                        <div class="mb-6 md:mb-8">
-                            <h3 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-800 bg-[#FC9E49]/10 py-3 px-4 md:px-6 rounded-lg">
-                                {{ $featureName }}
-                            </h3>
-                            
-                            <div class="bg-white rounded-xl shadow-lg md:shadow-lg mb-6 md:mb-8 border border-gray-100">
-                                @foreach($featureFaqs as $index => $faq)
-                                <div class="faq-item {{ $index < count($featureFaqs) - 1 ? 'border-b border-gray-200' : '' }}">
-                                    <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex justify-between items-center hover:bg-gray-50 transition">
+                        <div class="bg-white rounded-xl shadow-lg md:shadow-lg border border-gray-100">
+                            @php
+                                $allMobileFaqs = collect();
+                                foreach($groupedFaqs['mobile'] as $featureFaqs) {
+                                    $allMobileFaqs = $allMobileFaqs->merge($featureFaqs);
+                                }
+                            @endphp
+                            @foreach($allMobileFaqs as $index => $faq)
+                            <div class="faq-item {{ $index < $allMobileFaqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
+                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-start hover:bg-gray-50 transition">
+                                    <!-- Logo Q -->
+                                    <div class="flex-shrink-0 mr-4 mt-1">
+                                        <div class="w-10 h-10 bg-[#FC9E49] text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                            Q
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 flex justify-between items-start">
                                         <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
                                             {{ $faq->question }}
                                         </span>
-                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" 
+                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0 mt-1" 
                                              fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                         </svg>
-                                    </button>
-                                    <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
-                                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
-                                            {{ $faq->answer }}
-                                            @if($faq->hasRelatedPage())
-                                            <a href="{{ $faq->getRelatedPageUrl() }}" 
-                                               class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
-                                                Halaman yang terkait
-                                            </a>
-                                            @endif
-                                        </p>
+                                    </div>
+                                </button>
+                                <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
+                                    <div class="flex items-start">
+                                        <!-- Logo A -->
+                                        <div class="flex-shrink-0 mr-4 mt-1">
+                                            <div class="w-10 h-10 bg-[#FC9E49] text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                                A
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                                                {{ $faq->answer }}
+                                                @if($faq->hasRelatedPage())
+                                                <a href="{{ $faq->getRelatedPageUrl() }}" 
+                                                   class="text-[#FC9E49] hover:text-[#045257] border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
+                                                    Halaman yang terkait
+                                                </a>
+                                                @endif
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
-                                @endforeach
                             </div>
+                            @endforeach
                         </div>
-                        @endforeach
                     </div>
                     @endif
 
                     <!-- All FAQ Section -->
                     <div class="tab-pane hidden" id="all-tab">
                         <div class="bg-white rounded-xl shadow-lg md:shadow-lg border border-gray-100">
-                            @foreach($faqs as $index => $faq)
-                            <div class="faq-item {{ $index < $faqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
-                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex justify-between items-center hover:bg-gray-50 transition">
-                                    <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
-                                        {{ $faq->question }}
-                                    </span>
-                                    <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" 
-                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
+                            @php
+                                // Pisahkan FAQ website dan mobile
+                                $websiteFaqs = $faqs->where('type', 'website')->values();
+                                $mobileFaqs = $faqs->where('type', 'mobile')->values();
+                                
+                                // Gabungkan dengan pola bergantian
+                                $mixedFaqs = collect();
+                                $maxCount = max($websiteFaqs->count(), $mobileFaqs->count());
+                                
+                                for ($i = 0; $i < $maxCount; $i++) {
+                                    if ($i < $websiteFaqs->count()) {
+                                        $mixedFaqs->push($websiteFaqs[$i]);
+                                    }
+                                    if ($i < $mobileFaqs->count()) {
+                                        $mixedFaqs->push($mobileFaqs[$i]);
+                                    }
+                                }
+                            @endphp
+                            
+                            @foreach($mixedFaqs as $index => $faq)
+                            <div class="faq-item {{ $index < $mixedFaqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
+                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-start hover:bg-gray-50 transition">
+                                    <!-- Logo Q -->
+                                    <div class="flex-shrink-0 mr-4 mt-1">
+                                        <div class="w-10 h-10 {{ $faq->type === 'website' ? 'bg-[#045257]' : 'bg-[#FC9E49]' }} text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                            Q
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 flex justify-between items-start">
+                                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
+                                            {{ $faq->question }}
+                                        </span>
+                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0 mt-1" 
+                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
                                 </button>
                                 <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
-                                    <p class="text-gray-700 text-base md:text-lg leading-relaxed">
-                                        {{ $faq->answer }}
-                                        @if($faq->hasRelatedPage())
-                                        <a href="{{ $faq->getRelatedPageUrl() }}" 
-                                           class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
-                                            Halaman yang terkait
-                                        </a>
-                                        @endif
-                                    </p>
-                                    
-                                    {{-- Info tambahan untuk All FAQ --}}
-@if($faq->relatedFeature)
-<div class="mt-4 pt-4 border-t border-gray-200">
-    <small class="text-gray-600 text-sm md:text-base">
-        Terkait: <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
-        <span class="inline-block ml-2 px-2 py-1 rounded-full text-xs font-medium {{ $faq->type === 'website' ? 'bg-[#045257]/10 text-[#045257] border border-[#045257]/20' : 'bg-[#FC9E49]/10 text-[#FC9E49] border border-[#FC9E49]/20' }}">
-            {{ $faq->type === 'website' ? 'Website' : 'Mobile' }}
-        </span>
-    </small>
-</div>
-@endif
+                                    <div class="flex items-start">
+                                        <!-- Logo A -->
+                                        <div class="flex-shrink-0 mr-4 mt-1">
+                                            <div class="w-10 h-10 {{ $faq->type === 'website' ? 'bg-[#045257]' : 'bg-[#FC9E49]' }} text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                                A
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                                                {{ $faq->answer }}
+                                                @if($faq->hasRelatedPage())
+                                                <a href="{{ $faq->getRelatedPageUrl() }}" 
+                                                   class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
+                                                    Halaman yang terkait
+                                                </a>
+                                                @endif
+                                            </p>
+                                            
+                                            {{-- Info tambahan untuk All FAQ --}}
+                                            @if($faq->relatedFeature)
+                                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                                <small class="text-gray-600 text-sm md:text-base">
+                                                    <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
+                                                    <span class="inline-block ml-2 px-2 py-1 rounded-full text-xs font-medium {{ $faq->type === 'website' ? 'bg-[#045257]/10 text-[#045257] border border-[#045257]/20' : 'bg-[#FC9E49]/10 text-[#FC9E49] border border-[#FC9E49]/20' }}">
+                                                        {{ $faq->type === 'website' ? 'Website' : 'Mobile' }}
+                                                    </span>
+                                                </small>
+                                            </div>
+                                            @endif
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             @endforeach
                         </div>
                     </div>
-
                 </div>
 
             @else
@@ -288,6 +354,7 @@
 @push('scripts')
     <script src="{{ asset('js/faq-accordion.js') }}"></script>
     <script src="{{ asset('js/faq-tabs.js') }}"></script>
+    <script src="{{ asset('js/faq-pagination.js') }}"></script>
     
     <script>
         // Auto submit form ketika mengetik (dengan debounce)
@@ -299,14 +366,16 @@
             }, 500);
         });
 
-        // Responsive tab behavior untuk mobile
+        // Custom event untuk trigger pagination ketika tab berubah
         document.addEventListener('DOMContentLoaded', function() {
+            // Trigger custom event ketika tab berubah
             const tabButtons = document.querySelectorAll('.tab-button');
-            
             tabButtons.forEach(button => {
                 button.addEventListener('click', function() {
-                    const tab = this.getAttribute('data-tab');
-                    // Your tab switching logic here
+                    // Dispatch custom event untuk pagination
+                    setTimeout(() => {
+                        document.dispatchEvent(new CustomEvent('tabChanged'));
+                    }, 300);
                 });
             });
         });
