@@ -134,7 +134,7 @@ class SlugService
         
         // Menu Pengaturan
         'Login Biometrik' => 'login-biometrik',
-        'Alarm / Pengingat Jadwal Kerja' => 'alarm-pengingat',
+        'Alarm / Pengingat Jadwal Kerja' => 'alarm-pengingat-jadwal-kerja',
         'Ganti Kata Sandi' => 'ganti-kata-sandi',
         'Pilih Bahasa Aplikasi' => 'pilih-bahasa'
     ];
@@ -309,7 +309,7 @@ class SlugService
             ],
             'menu-pengaturan' => [
                 'login-biometrik' => 'Login Biometrik',
-                'alarm-pengingat' => 'Alarm / Pengingat Jadwal Kerja',
+                'alarm-pengingat-jadwal-kerja' => 'Alarm / Pengingat Jadwal Kerja',
                 'ganti-kata-sandi' => 'Ganti Kata Sandi',
                 'pilih-bahasa' => 'Pilih Bahasa Aplikasi'
             ]
