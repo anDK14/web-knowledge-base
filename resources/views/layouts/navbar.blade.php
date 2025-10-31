@@ -51,12 +51,21 @@
                      focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-[#03393d]
                      dark:focus:ring-[#03393d] @if(!request()->is('/') && !request()->is('faq')) ml-2 @endif"
               aria-controls="navbar-search"
-              aria-expanded="false">
+              aria-expanded="false"
+              id="hamburger-button">
         <span class="sr-only">Open main menu</span>
-        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-             fill="none" viewBox="0 0 17 14">
-          <path stroke="currentColor" stroke-linecap="round"
-                stroke-linejoin="round" stroke-width="2"
+        
+        <!-- Single SVG Icon dengan animasi transform -->
+        <svg class="w-5 h-5 transition-transform duration-300" 
+             id="hamburger-icon"
+             aria-hidden="true" 
+             xmlns="http://www.w3.org/2000/svg"
+             fill="none" 
+             viewBox="0 0 17 14">
+          <path stroke="currentColor" 
+                stroke-linecap="round"
+                stroke-linejoin="round" 
+                stroke-width="2"
                 d="M1 1h15M1 7h15M1 13h15" />
         </svg>
       </button>
@@ -182,6 +191,38 @@
       menu.classList.toggle('hidden');
     }
   }
+
+  // Hamburger menu toggle functionality dengan animasi rotasi
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerButton = document.getElementById('hamburger-button');
+    const navbarMenu = document.getElementById('navbar-search');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+
+    hamburgerButton.addEventListener('click', function() {
+      // Toggle menu visibility
+      const isOpening = navbarMenu.classList.contains('hidden');
+      navbarMenu.classList.toggle('hidden');
+      
+      // Animasi rotasi seperti FAQ accordion
+      if (isOpening) {
+        // Menu dibuka - rotasi menjadi silang
+        hamburgerIcon.classList.add('rotate-90');
+        // Ganti path menjadi silang setelah rotasi dimulai
+        setTimeout(() => {
+          hamburgerIcon.innerHTML = '<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1l6 6m0 0l6 6M7 7l6-6M7 7l-6 6"/>';
+          hamburgerIcon.setAttribute('viewBox', '0 0 14 14');
+        }, 150);
+      } else {
+        // Menu ditutup - rotasi kembali ke hamburger
+        hamburgerIcon.classList.remove('rotate-90');
+        // Ganti path kembali ke hamburger setelah rotasi dimulai
+        setTimeout(() => {
+          hamburgerIcon.innerHTML = '<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>';
+          hamburgerIcon.setAttribute('viewBox', '0 0 17 14');
+        }, 150);
+      }
+    });
+  });
 
   if (document.getElementById('mobileNavbarSearchInput')) {
     new SearchHandler({

@@ -11,8 +11,14 @@
                     <ol class="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm overflow-x-auto">
                         <li class="flex-shrink-0">
                             <a href="{{ route('kb.website.index') }}" 
-                               class="text-gray-500 hover:text-[#045257] transition-colors duration-200 whitespace-nowrap">
-                                Website Knowledge Base
+                               class="text-gray-500 hover:text-[#045257] transition-colors duration-200 whitespace-nowrap flex items-center">
+                                <!-- Logo Website -->
+                                <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-[#045257] to-[#067A7A] rounded flex items-center justify-center mr-2 flex-shrink-0">
+                                    <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <span>Website</span>
                             </a>
                         </li>
                         <li class="flex items-center flex-shrink-0">
@@ -21,7 +27,8 @@
                             </svg>
                             <a href="{{ route('kb.website.module.detail', $moduleSlug) }}" 
                                class="ml-1 sm:ml-2 text-gray-500 hover:text-[#045257] transition-colors duration-200 whitespace-nowrap">
-                                {{ \Illuminate\Support\Str::limit($module->name, 20) }}
+                                <span class="hidden sm:inline">{{ \Illuminate\Support\Str::limit($module->name, 20) }}</span>
+                                <span class="sm:hidden">{{ \Illuminate\Support\Str::limit($module->name, 12) }}</span>
                             </a>
                         </li>
                         <li class="flex items-center flex-shrink-0">
@@ -29,7 +36,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                             <span class="ml-1 sm:ml-2 text-[#045257] font-semibold whitespace-nowrap">
-                                {{ \Illuminate\Support\Str::limit($feature->name, 25) }}
+                                <span class="hidden sm:inline">{{ \Illuminate\Support\Str::limit($feature->name, 25) }}</span>
+                                <span class="sm:hidden">{{ \Illuminate\Support\Str::limit($feature->name, 15) }}</span>
                             </span>
                         </li>
                     </ol>
@@ -62,7 +70,6 @@
             <!-- Konten Utama -->
             <div class="lg:w-3/4">
                 <div class="bg-white rounded-lg sm:rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                    
                     <!-- Fitur Utama -->
                     <section id="fitur-utama" class="p-4 sm:p-6 lg:p-8 border-b border-gray-100">
                         <div class="flex items-center mb-4 sm:mb-6">
@@ -113,7 +120,6 @@
                             @endif
                         </div>
                     </section>
-
                 </div>
 
                 <!-- Tip Box -->

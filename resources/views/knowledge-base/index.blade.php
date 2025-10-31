@@ -265,37 +265,55 @@
         <div class="bg-white rounded-xl shadow mb-6 md:mb-8">
             @forelse($faqs as $index => $faq)
                 <div class="faq-item {{ $index < $faqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
-                    <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex justify-between items-center hover:bg-gray-50 transition">
-                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
-                            {{ $faq->question }}
-                        </span>
-                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" 
-                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
+                    <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-center hover:bg-gray-50 transition group">
+                        <!-- Logo Q -->
+                        <div class="flex-shrink-0 mr-4">
+                            <div class="w-10 h-10 {{ $faq->type === 'website' ? 'bg-[#045257]' : 'bg-[#FC9E49]' }} text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                Q
+                            </div>
+                        </div>
+                        <div class="flex-1 flex justify-between items-center min-h-[40px]">
+                            <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4 leading-relaxed">
+                                {{ $faq->question }}
+                            </span>
+                            <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" 
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
                     </button>
                     <div class="faq-answer hidden px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8">
-                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
-                            {{ $faq->answer }}
-                            @if($faq->hasRelatedPage())
-                                <a href="{{ $faq->getRelatedPageUrl() }}" 
-                                   class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
-                                    Halaman yang terkait
-                                </a>
-                            @endif
-                        </p>
-                        
-                        {{-- Info tambahan untuk All FAQ --}}
-                        @if($faq->relatedFeature)
-                            <div class="mt-4 pt-4 border-t border-gray-200">
-                                <small class="text-gray-600 text-sm md:text-base">
-                                    <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
-                                    <span class="inline-block ml-2 px-2 py-1 rounded-full text-xs font-medium {{ $faq->type === 'website' ? 'bg-[#045257]/10 text-[#045257] border border-[#045257]/20' : 'bg-[#FC9E49]/10 text-[#FC9E49] border border-[#FC9E49]/20' }}">
-                                        {{ $faq->type === 'website' ? 'Website' : 'Mobile' }}
-                                    </span>
-                                </small>
+                        <div class="flex items-start">
+                            <!-- Logo A -->
+                            <div class="flex-shrink-0 mr-4 mt-1">
+                                <div class="w-10 h-10 {{ $faq->type === 'website' ? 'bg-[#045257]' : 'bg-[#FC9E49]' }} text-white rounded-full flex items-center justify-center font-bold text-lg">
+                                    A
+                                </div>
                             </div>
-                        @endif
+                            <div class="flex-1 pt-1">
+                                <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                                    {{ $faq->answer }}
+                                    @if($faq->hasRelatedPage())
+                                        <a href="{{ $faq->getRelatedPageUrl() }}" 
+                                           class="{{ $faq->type === 'website' ? 'text-[#045257] hover:text-[#FC9E49]' : 'text-[#FC9E49] hover:text-[#045257]' }} border-b border-current hover:border-b-2 transition-colors ml-1 whitespace-nowrap">
+                                            Halaman yang terkait
+                                        </a>
+                                    @endif
+                                </p>
+                                
+                                {{-- Info tambahan untuk All FAQ --}}
+                                @if($faq->relatedFeature)
+                                    <div class="mt-4 pt-4 border-t border-gray-200">
+                                        <small class="text-gray-600 text-sm md:text-base">
+                                            <span class="font-semibold {{ $faq->type === 'website' ? 'text-[#045257]' : 'text-[#FC9E49]' }}">{{ $faq->relatedFeature->name }}</span> 
+                                            <span class="inline-block ml-2 px-2 py-1 rounded-full text-xs font-medium {{ $faq->type === 'website' ? 'bg-[#045257]/10 text-[#045257] border border-[#045257]/20' : 'bg-[#FC9E49]/10 text-[#FC9E49] border border-[#FC9E49]/20' }}">
+                                                {{ $faq->type === 'website' ? 'Website' : 'Mobile' }}
+                                            </span>
+                                        </small>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
                     </div>
                 </div>
             @empty

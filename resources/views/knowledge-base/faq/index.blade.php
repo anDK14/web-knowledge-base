@@ -144,19 +144,18 @@
                             @endphp
                             @foreach($allWebsiteFaqs as $index => $faq)
                             <div class="faq-item {{ $index < $allWebsiteFaqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
-                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-start hover:bg-gray-50 transition">
+                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-center hover:bg-gray-50 transition group">
                                     <!-- Logo Q -->
-                                    <div class="flex-shrink-0 mr-4 mt-1">
+                                    <div class="flex-shrink-0 mr-4">
                                         <div class="w-10 h-10 bg-[#045257] text-white rounded-full flex items-center justify-center font-bold text-lg">
                                             Q
                                         </div>
                                     </div>
-                                    <div class="flex-1 flex justify-between items-start">
-                                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
+                                    <div class="flex-1 flex justify-between items-center min-h-[40px]">
+                                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4 leading-relaxed">
                                             {{ $faq->question }}
                                         </span>
-                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0 mt-1" 
-                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                         </svg>
                                     </div>
@@ -169,7 +168,7 @@
                                                 A
                                             </div>
                                         </div>
-                                        <div class="flex-1">
+                                        <div class="flex-1 pt-1">
                                             <p class="text-gray-700 text-base md:text-lg leading-relaxed">
                                                 {{ $faq->answer }}
                                                 @if($faq->hasRelatedPage())
@@ -200,19 +199,18 @@
                             @endphp
                             @foreach($allMobileFaqs as $index => $faq)
                             <div class="faq-item {{ $index < $allMobileFaqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
-                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-start hover:bg-gray-50 transition">
+                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-center hover:bg-gray-50 transition group">
                                     <!-- Logo Q -->
-                                    <div class="flex-shrink-0 mr-4 mt-1">
+                                    <div class="flex-shrink-0 mr-4">
                                         <div class="w-10 h-10 bg-[#FC9E49] text-white rounded-full flex items-center justify-center font-bold text-lg">
                                             Q
                                         </div>
                                     </div>
-                                    <div class="flex-1 flex justify-between items-start">
-                                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
+                                    <div class="flex-1 flex justify-between items-center min-h-[40px]">
+                                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4 leading-relaxed">
                                             {{ $faq->question }}
                                         </span>
-                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0 mt-1" 
-                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                         </svg>
                                     </div>
@@ -225,7 +223,7 @@
                                                 A
                                             </div>
                                         </div>
-                                        <div class="flex-1">
+                                        <div class="flex-1 pt-1">
                                             <p class="text-gray-700 text-base md:text-lg leading-relaxed">
                                                 {{ $faq->answer }}
                                                 @if($faq->hasRelatedPage())
@@ -248,11 +246,9 @@
                     <div class="tab-pane hidden" id="all-tab">
                         <div class="bg-white rounded-xl shadow-lg md:shadow-lg border border-gray-100">
                             @php
-                                // Pisahkan FAQ website dan mobile
                                 $websiteFaqs = $faqs->where('type', 'website')->values();
                                 $mobileFaqs = $faqs->where('type', 'mobile')->values();
                                 
-                                // Gabungkan dengan pola bergantian
                                 $mixedFaqs = collect();
                                 $maxCount = max($websiteFaqs->count(), $mobileFaqs->count());
                                 
@@ -268,19 +264,18 @@
                             
                             @foreach($mixedFaqs as $index => $faq)
                             <div class="faq-item {{ $index < $mixedFaqs->count() - 1 ? 'border-b border-gray-200' : '' }}">
-                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-start hover:bg-gray-50 transition">
+                                <button class="faq-question w-full text-left p-4 md:p-6 lg:p-8 flex items-center hover:bg-gray-50 transition group">
                                     <!-- Logo Q -->
-                                    <div class="flex-shrink-0 mr-4 mt-1">
+                                    <div class="flex-shrink-0 mr-4">
                                         <div class="w-10 h-10 {{ $faq->type === 'website' ? 'bg-[#045257]' : 'bg-[#FC9E49]' }} text-white rounded-full flex items-center justify-center font-bold text-lg">
                                             Q
                                         </div>
                                     </div>
-                                    <div class="flex-1 flex justify-between items-start">
-                                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4">
+                                    <div class="flex-1 flex justify-between items-center min-h-[40px]">
+                                        <span class="font-semibold text-lg md:text-xl text-gray-800 pr-4 leading-relaxed">
                                             {{ $faq->question }}
                                         </span>
-                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0 mt-1" 
-                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="faq-arrow w-5 h-5 md:w-6 md:h-6 text-gray-500 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                         </svg>
                                     </div>
@@ -293,7 +288,7 @@
                                                 A
                                             </div>
                                         </div>
-                                        <div class="flex-1">
+                                        <div class="flex-1 pt-1">
                                             <p class="text-gray-700 text-base md:text-lg leading-relaxed">
                                                 {{ $faq->answer }}
                                                 @if($faq->hasRelatedPage())
@@ -323,7 +318,6 @@
                         </div>
                     </div>
                 </div>
-
             @else
                 <!-- Empty State -->
                 <div class="text-center py-12 md:py-16 px-4">
@@ -352,32 +346,32 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/faq-accordion.js') }}"></script>
-    <script src="{{ asset('js/faq-tabs.js') }}"></script>
-    <script src="{{ asset('js/faq-pagination.js') }}"></script>
-    
-    <script>
-        // Auto submit form ketika mengetik (dengan debounce)
-        let searchTimeout;
-        document.getElementById('faqSearchInput').addEventListener('input', function(e) {
-            clearTimeout(searchTimeout);
-            searchTimeout = setTimeout(() => {
-                e.target.form.submit();
-            }, 500);
-        });
+<script src="{{ asset('js/faq-accordion.js') }}"></script>
+<script src="{{ asset('js/faq-tabs.js') }}"></script>
+<script src="{{ asset('js/faq-pagination.js') }}"></script>
 
-        // Custom event untuk trigger pagination ketika tab berubah
-        document.addEventListener('DOMContentLoaded', function() {
-            // Trigger custom event ketika tab berubah
-            const tabButtons = document.querySelectorAll('.tab-button');
-            tabButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    // Dispatch custom event untuk pagination
-                    setTimeout(() => {
-                        document.dispatchEvent(new CustomEvent('tabChanged'));
-                    }, 300);
-                });
+<script>
+    // Auto submit form ketika mengetik (dengan debounce)
+    let searchTimeout;
+    document.getElementById('faqSearchInput').addEventListener('input', function(e) {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            e.target.form.submit();
+        }, 500);
+    });
+
+    // Custom event untuk trigger pagination ketika tab berubah
+    document.addEventListener('DOMContentLoaded', function() {
+        // Trigger custom event ketika tab berubah
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Dispatch custom event untuk pagination
+                setTimeout(() => {
+                    document.dispatchEvent(new CustomEvent('tabChanged'));
+                }, 300);
             });
         });
-    </script>
+    });
+</script>
 @endpush
