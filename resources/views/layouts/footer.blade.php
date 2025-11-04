@@ -4,14 +4,13 @@
     'description' => 'Software & Aplikasi HRIS (Human Resource Information Systems) buatan Vascomm yang dirancang untuk mengelola sumber daya manusia perusahaan secara optimal.',
     'links' => [],
     'contacts' => [],
-    'language' => 'Indonesian',
-    'copyright' => '© 2024 PT Vascomm Solusi Teknologi. All Rights Reserved.',
+    'copyright' => '© 2025 PT Vascomm Solusi Teknologi. All Rights Reserved.',
     'productsText' => 'Lihat Semua Produk Vascomm',
-    'productsLink' => '#',
-    'backgroundColor' => 'bg-[#04565A]'
+    'productsLink' => 'https://vascomm.co.id/portfolio/',
+    'backgroundColor' => 'bg-from-[#004A4A]to-[#056765]'
 ])
 
-<footer class="{{ $backgroundColor }} text-white py-8 px-4 sm:px-6 lg:px-8">
+<footer class="text-white py-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#004A4A] to-[#056765]">
     <div class="max-w-6xl mx-auto">
         <!-- Top Section - Brand & Links -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
@@ -69,17 +68,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- First Divider -->
-        <div class="border-t border-gray-700 my-6"></div>
-
-        <!-- Middle Section - Language -->
-        <div class="text-center mb-6">
-            <span class="text-gray-300">{{ $language }}</span>
-        </div>
-
-        <!-- Second Divider -->
-        <div class="border-t border-gray-700 my-6"></div>
 
         <!-- Bottom Section - Copyright & Products -->
         <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
