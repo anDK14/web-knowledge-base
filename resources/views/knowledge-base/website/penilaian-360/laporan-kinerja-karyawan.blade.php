@@ -38,7 +38,7 @@
 <div class="space-y-4 sm:space-y-6">
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
         @forelse($contohTampilan as $contoh)
-            <a href="{{ $contoh->getImageUrl() }}" target="_blank" class="block transform transition-transform duration-300 hover:scale-105">
+            <a href="{{ $contoh->getImageUrl() }}" data-fancybox="gallery" data-caption="{{ $contoh->title }}" class="block transform transition-transform duration-300 hover:scale-105">
                 @include('knowledge-base.website.[partials].image-showcase', [
                     'title' => $contoh->title,
                     'imageSrc' => $contoh->getImageUrl(),
